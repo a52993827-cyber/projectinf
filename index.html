@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уроки по информатике</title>
+
+    <style>
+        :root {
+            --bg: #05060f;
+            --panel: #0b0f1e;
+            --neon-cyan: #00f0ff;
+            --neon-magenta: #ff2bd6;
+            --neon-lime: #9dff00;
+            --text: #d7e6ff;
+            --muted: #7f8db3;
+            --error: #ff2b2b;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(0, 240, 255, 0.12), transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(255, 43, 214, 0.12), transparent 40%),
+                linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+            background-size: auto, auto, 40px 40px, 40px 40px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 460px;
+            padding: 34px 28px;
+            background: linear-gradient(160deg, #0b0f1e, #070a16);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 18px;
+            box-shadow:
+                0 0 18px rgba(0, 240, 255, 0.45),
+                inset 0 0 22px rgba(0, 240, 255, 0.08);
+            text-align: center;
+            position: relative;
+            /* overflow: hidden; УБРАНО, чтобы ничего не обрезалось и не выпирало */
+        }
+
+        /* Убрана полоска, которая выпирала (::before) */
+
+        .change-name {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 6px 12px;
+            font-family: "Consolas", "Courier New", monospace;
+            font-size: 0.75rem;
+            color: var(--muted);
+            background: rgba(127, 141, 179, 0.1);
+            border: 1px solid rgba(127, 141, 179, 0.3);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            z-index: 2;
+        }
+
+        .change-name:hover {
+            color: var(--neon-magenta);
+            border-color: var(--neon-magenta);
+            box-shadow: 0 0 10px rgba(255, 43, 214, 0.4);
+            background: rgba(255, 43, 214, 0.05);
+        }
+
+        .avatar {
+            width: 118px;
+            height: 118px;
+            margin: 10px auto 16px;
+            display: grid;
+            place-items: center;
+            font-size: 58px;
+            background: radial-gradient(circle, #101a33, #070a16);
+            border: 2px solid var(--neon-magenta);
+            border-radius: 18px;
+            box-shadow: 0 0 16px rgba(255, 43, 214, 0.55), inset 0 0 14px rgba(255, 43, 214, 0.25);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 1.7rem;
+            letter-spacing: 0.5px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 26px rgba(0, 240, 255, 0.35);
+            word-break: break-word;
+        }
+
+        .role {
+            margin: 0 0 20px;
+            font-family: "Consolas", "Courier New", monospace;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            color: var(--neon-lime);
+            text-shadow: 0 0 8px rgba(157, 255, 0, 0.7);
+        }
+
+        p {
+            line-height: 1.55;
+            color: var(--muted);
+            margin: 0 0 20px;
+        }
+
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .lesson-btn {
+            padding: 10px 14px;
+            font-family: "Consolas", "Courier New", monospace;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--neon-cyan);
+            background: rgba(0, 240, 255, 0.06);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.25), inset 0 0 8px rgba(0, 240, 255, 0.1);
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        .lesson-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(0, 240, 255, 0.12);
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.6), inset 0 0 12px rgba(0, 240, 255, 0.2);
+        }
+
+        .lesson-progress {
+            font-size: 0.7rem;
+            color: var(--muted);
+            position: absolute;
+            bottom: 4px;
+            right: 6px;
+        }
+
+        button.main-btn {
+            font: inherit;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            padding: 12px 20px;
+            color: #05060f;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-lime));
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.6), 0 0 34px rgba(157, 255, 0, 0.25);
+            transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        button.main-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.9), 0 0 48px rgba(157, 255, 0, 0.4);
+        }
+
+        button.main-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #hello {
+            min-height: 1.5em;
+            margin-top: 10px;
+            font-family: "Consolas", "Courier New", monospace;
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: var(--neon-lime);
+            text-shadow: 0 0 10px rgba(157, 255, 0, 0.8);
+            margin-bottom: 0;
+        }
+
+        /* ===== Оверлеи ===== */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: rgba(3, 5, 14, 0.85);
+            backdrop-filter: blur(6px);
+            z-index: 10;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .overlay-card {
+            width: 100%;
+            max-width: 480px;
+            padding: 20px;
+            background: linear-gradient(160deg, #0b0f1e, #070a16);
+            /* Заменили выпирающую полоску на аккуратную обводку */
+            border: 2px solid var(--neon-magenta);
+            border-radius: 18px;
+            box-shadow: 0 0 22px rgba(255, 43, 214, 0.5), inset 0 0 22px rgba(255, 43, 214, 0.08);
+            position: relative;
+            max-height: 95vh;
+            display: flex;
+            flex-direction: column;
+            /* overflow: hidden; УБРАНО, чтобы ничего не выпирало */
+        }
+
+        .overlay-card h2 {
+            margin: 0 0 8px;
+            font-size: 1.25rem;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 43, 214, 0.8);
+            text-align: left;
+        }
+
+        .overlay-card > p {
+            font-family: "Consolas", "Courier New", monospace;
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        /* Инпут для имени */
+        input[type="text"].name-input {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 15px;
+            font: inherit;
+            font-family: "Consolas", "Courier New", monospace;
+            font-size: 1rem;
+            color: var(--text);
+            background: rgba(0, 240, 255, 0.05);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 10px;
+            outline: none;
+            box-shadow: inset 0 0 12px rgba(0, 240, 255, 0.15);
+        }
+
+        input[type="text"].name-input:focus {
+            border-color: var(--neon-lime);
+            box-shadow: 0 0 16px rgba(157, 255, 0, 0.55);
+        }
+
+        /* Скролл для урока */
+        .lesson-scroll-area {
+            overflow-y: auto;
+            padding-right: 5px;
+            flex-grow: 1;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE и Edge */
+        }
+
+        .lesson-scroll-area::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Edge */
+        }
+
+        /* Шапка с выбором уровня */
+        .level-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            background: #0b0f1e;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--neon-cyan);
+        }
+        
+        .level-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-color: rgba(0, 240, 255, 0.05);
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            padding: 4px 26px 4px 10px;
+            border-radius: 6px;
+            font-family: "Consolas", monospace;
+            font-weight: bold;
+            font-size: 0.85rem;
+            outline: none;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f0ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 14px;
+        }
+
+        select option {
+            background-color: var(--panel);
+            color: var(--text);
+        }
+
+        .difficulty-stars {
+            color: var(--neon-lime);
+            font-size: 0.9rem;
+            margin-left: 5px;
+        }
+
+        .theory-text {
+            background: rgba(0, 240, 255, 0.05);
+            padding: 8px 10px;
+            border-left: 3px solid var(--neon-cyan);
+            border-radius: 0 6px 6px 0;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .task-box {
+            background: rgba(255, 43, 214, 0.05);
+            border: 1px dashed var(--neon-magenta);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .task-box h3 {
+            margin: 0 0 8px;
+            font-size: 0.95rem;
+            color: var(--neon-magenta);
+        }
+
+        /* Исправленный крестик */
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--panel);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-cyan);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            z-index: 20;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+        }
+
+        .close-btn:hover { 
+            background: var(--neon-cyan);
+            color: var(--bg);
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        /* Стили для симуляторов */
+        .sim-input, .sim-select {
+            width: 100%;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--muted);
+            color: var(--text);
+            border-radius: 6px;
+            font-family: "Consolas", monospace;
+            font-size: 0.9rem;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237f8db3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 14px;
+        }
+        .sim-input:focus, .sim-select:focus { border-color: var(--neon-cyan); outline: none; }
+
+        /* Word Simulator */
+        .word-preview {
+            background: white;
+            color: black;
+            padding: 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            min-height: 40px;
+            font-size: 16px;
+            font-family: "Times New Roman", serif;
+            transition: all 0.2s;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Excel Simulator */
+        .excel-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        .excel-table th, .excel-table td {
+            border: 1px solid var(--muted);
+            padding: 4px;
+            text-align: center;
+        }
+        .excel-table th { background: rgba(0, 240, 255, 0.1); }
+        .excel-table input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--neon-lime);
+            text-align: center;
+            font-family: monospace;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        /* Paint Simulator */
+        .paint-grid-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+        .paint-grid {
+            display: grid;
+            gap: 2px;
+            background: #222;
+            padding: 4px;
+            border-radius: 4px;
+        }
+        .paint-cell {
+            width: 25px;
+            height: 25px;
+            background: #111;
+            cursor: pointer;
+            border: 1px solid #333;
+            transition: background 0.1s, box-shadow 0.1s;
+        }
+        .paint-cell.active { 
+            background: var(--neon-cyan); 
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.5), 0 0 8px var(--neon-cyan); 
+        }
+
+        /* PowerPoint Simulator */
+        .ppt-slide {
+            background: #1a1a2e;
+            border: 2px solid var(--muted);
+            padding: 8px;
+            border-radius: 6px;
+            min-height: 80px;
+            text-align: center;
+            margin-bottom: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        .ppt-slide h4 { margin: 0 0 6px; font-size: 1rem; color: white; }
+        .ppt-slide img { max-width: 50px; max-height: 50px; border-radius: 4px; }
+
+        /* Статусы проверки */
+        .check-result {
+            margin-top: 8px;
+            font-weight: bold;
+            text-align: center;
+            font-family: "Consolas", monospace;
+            font-size: 0.9rem;
+            min-height: 1.2em;
+        }
+        .check-success { color: var(--neon-lime); text-shadow: 0 0 10px var(--neon-lime); }
+        .check-error { color: var(--error); text-shadow: 0 0 10px var(--error); }
+
+        /* Подсказка для Paint */
+        .hint-grid {
+            display: inline-grid;
+            gap: 2px;
+            margin: 0 auto 8px;
+            background: #222;
+            padding: 3px;
+            border-radius: 4px;
+        }
+        .hint-cell-white {
+            background: #ffffff;
+            box-shadow: 0 0 8px #ffffff;
+            border-radius: 2px;
+        }
+        .hint-cell-grey {
+            background: #444;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <button class="change-name" id="changeName">Сменить имя</button>
+        
+        <div class="avatar">💻</div>
+        <h1 id="greeting">Привет, друг!</h1>
+        <p class="role" id="subGreeting">Привет, друг, давай позанимаемся</p>
+        <p style="margin-bottom: 20px;">Выбери тему урока:</p>
+
+        <div class="lessons-grid">
+            <button class="lesson-btn" onclick="openLesson('word')">📄 Урок: Word <span class="lesson-progress" id="progress-word">0/200</span></button>
+            <button class="lesson-btn" onclick="openLesson('powerpoint')">📊 Урок: PowerPoint <span class="lesson-progress" id="progress-powerpoint">0/200</span></button>
+            <button class="lesson-btn" onclick="openLesson('excel')">📈 Урок: Excel <span class="lesson-progress" id="progress-excel">0/200</span></button>
+            <button class="lesson-btn" onclick="openLesson('paint')">🎨 Урок: Paint <span class="lesson-progress" id="progress-paint">0/200</span></button>
+        </div>
+
+        <button class="main-btn" id="btn">Нажми меня</button>
+        <p id="hello"></p>
+    </main>
+
+    <!-- Окно регистрации -->
+    <div class="overlay hidden" id="regOverlay">
+        <div class="overlay-card" style="max-width: 360px;">
+            <h2>Регистрация</h2>
+            <p>Введите имя, чтобы начать</p>
+            <input type="text" class="name-input" id="nameInput" placeholder="Ваше имя..." maxlength="24" autocomplete="off">
+            <button class="main-btn" id="saveName">Продолжить</button>
+        </div>
+    </div>
+
+    <!-- Окно урока -->
+    <div class="overlay hidden" id="lessonOverlay">
+        <div class="overlay-card">
+            <button class="close-btn" onclick="closeLesson()">✕</button>
+            <div class="lesson-scroll-area" id="lessonContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== Регистрация =====
+        const regOverlay = document.getElementById("regOverlay");
+        const nameInput = document.getElementById("nameInput");
+        const greeting = document.getElementById("greeting");
+        const subGreeting = document.getElementById("subGreeting");
+
+        function applyName(rawName) {
+            const name = (rawName || "").trim() || "друг";
+            greeting.textContent = `Привет, ${name}!`;
+            subGreeting.textContent = `Давай позанимаемся`;
+        }
+        function showOverlay() {
+            regOverlay.classList.remove("hidden");
+            nameInput.value = "";
+            setTimeout(() => nameInput.focus(), 50);
+        }
+        function saveName() {
+            const name = nameInput.value.trim();
+            if (!name) { nameInput.focus(); return; }
+            localStorage.setItem("studentName", name);
+            applyName(name);
+            regOverlay.classList.add("hidden");
+        }
+        document.getElementById("saveName").addEventListener("click", saveName);
+        nameInput.addEventListener("keydown", e => { if (e.key === "Enter") saveName(); });
+        document.getElementById("changeName").addEventListener("click", showOverlay);
+
+        const savedName = localStorage.getItem("studentName");
+        if (savedName) { applyName(savedName); } else { showOverlay(); }
+
+        // ===== Кнопка "Нажми меня" =====
+        const phrases = ["Word: текст под контролем!", "PowerPoint: презентация — на ура!", "Excel: таблицы и формулы — легко!", "Paint: рисуем идеи пиксель за пикселем!"];
+        let n = 0;
+        document.getElementById("btn").addEventListener("click", () => {
+            document.getElementById("hello").textContent = phrases[n % phrases.length];
+            n++;
+        });
+
+        // ===== Состояние игры (Прогресс) =====
+        const MAX_LEVEL = 200;
+        let progress = {
+            word: 1,
+            powerpoint: 1,
+            excel: 1,
+            paint: 1
+        };
+
+        const savedProgress = localStorage.getItem("lessonsProgress");
+        if (savedProgress) {
+            try { progress = JSON.parse(savedProgress); } catch(e) {}
+        }
+
+        function updateProgressUI() {
+            for (let key in progress) {
+                const el = document.getElementById(`progress-${key}`);
+                if (el) el.textContent = `${progress[key] - 1}/${MAX_LEVEL}`;
+            }
+        }
+        updateProgressUI();
+
+        function saveProgress() {
+            localStorage.setItem("lessonsProgress", JSON.stringify(progress));
+            updateProgressUI();
+        }
+
+        // ===== Логика уроков =====
+        const lessonOverlay = document.getElementById("lessonOverlay");
+        const lessonContent = document.getElementById("lessonContent");
+        let currentLessonType = null;
+        let currentLevelNum = 1;
+
+        function openLesson(type) {
+            currentLessonType = type;
+            let startLevel = progress[type];
+            if (startLevel > MAX_LEVEL) startLevel = MAX_LEVEL;
+            
+            loadLevel(type, startLevel);
+            lessonOverlay.classList.remove("hidden");
+        }
+
+        function closeLesson() {
+            lessonOverlay.classList.add("hidden");
+        }
+
+        lessonOverlay.addEventListener("click", function(e) {
+            if (e.target === lessonOverlay) closeLesson();
+        });
+
+        function getDifficulty(lvl) {
+            if (lvl <= 50) return { stars: "⭐", text: "Легко" };
+            if (lvl <= 100) return { stars: "⭐⭐", text: "Средне" };
+            if (lvl <= 150) return { stars: "⭐⭐⭐", text: "Сложно" };
+            return { stars: "⭐⭐⭐⭐", text: "Хардкор" };
+        }
+
+        function renderLevelHeader(type, currentLvl) {
+            let optionsHtml = "";
+            for (let i = 1; i <= MAX_LEVEL; i++) {
+                let isCompleted = i < progress[type];
+                let isCurrent = i === currentLvl;
+                
+                if (i > progress[type]) {
+                    optionsHtml += `<option value="${i}" disabled>Уровень ${i} (закрыт)</option>`;
+                } else {
+                    let label = `Уровень ${i}`;
+                    if (isCompleted) label += " ✅";
+                    if (isCurrent) label += " (сейчас)";
+                    optionsHtml += `<option value="${i}" ${isCurrent ? 'selected' : ''}>${label}</option>`;
+                }
+            }
+
+            const diff = getDifficulty(currentLvl);
+
+            return `
+                <div class="level-header">
+                    <span style="font-size:0.8rem; color:var(--muted);">Тема: ${type.toUpperCase()} <span class="difficulty-stars">${diff.stars}</span></span>
+                    <select class="level-select" onchange="loadLevel('${type}', this.value)">
+                        ${optionsHtml}
+                    </select>
+                </div>
+            `;
+        }
+
+        function loadLevel(type, levelNum) {
+            levelNum = parseInt(levelNum);
+            currentLevelNum = levelNum;
+            
+            if (levelNum > progress[type]) {
+                levelNum = progress[type];
+                currentLevelNum = levelNum;
+            }
+
+            const headerHtml = renderLevelHeader(type, levelNum);
+            
+            let contentHtml = "";
+            if (type === 'word') contentHtml = getWordLevel(levelNum);
+            if (type === 'powerpoint') contentHtml = getPPTLevel(levelNum);
+            if (type === 'excel') contentHtml = getExcelLevel(levelNum);
+            if (type === 'paint') contentHtml = getPaintLevel(levelNum);
+
+            lessonContent.innerHTML = headerHtml + contentHtml;
+            
+            if (type === 'word') initWordEvents(levelNum);
+            if (type === 'powerpoint') initPPT(levelNum);
+            if (type === 'excel') initExcel(levelNum);
+            if (type === 'paint') initPaint(levelNum);
+        }
+
+        function completeLevel(type, resultEl) {
+            resultEl.textContent = "✅ Успех! Уровень пройден.";
+            resultEl.className = "check-result check-success";
+            
+            if (currentLevelNum >= progress[type]) {
+                progress[type] = currentLevelNum + 1;
+                if (progress[type] > MAX_LEVEL) progress[type] = MAX_LEVEL; 
+                saveProgress();
+            }
+
+            setTimeout(() => {
+                if (currentLevelNum < MAX_LEVEL) {
+                    loadLevel(type, currentLevelNum + 1);
+                } else {
+                    resultEl.textContent = "🏆 Поздравляем! Вы прошли все 200 уровней!";
+                }
+            }, 1200);
+        }
+
+        // ================= УРОВНИ WORD =================
+        const wordFonts = ["Arial", "Courier New", "Verdana", "Georgia", "Tahoma"];
+        const wordColors = [
+            { name: "Черный", value: "#000000" },
+            { name: "Красный", value: "#ff0000" },
+            { name: "Синий", value: "#0000ff" },
+            { name: "Зеленый", value: "#00aa00" }
+        ];
+        
+        function getWordLevel(lvl) {
+            const reqFont = wordFonts[lvl % wordFonts.length];
+            let reqSize = 14 + (lvl % 10) * 2; 
+            let reqWeight = (lvl % 2 === 0) ? "bold" : "normal";
+            let reqColor = wordColors[0].value;
+            
+            let colorSelectHtml = "";
+            if (lvl > 100) {
+                reqColor = wordColors[lvl % wordColors.length].value;
+                colorSelectHtml = `
+                    <label style="font-size:0.8rem; margin-top:4px; display:block; text-align:left; color:var(--text);">Цвет:</label>
+                    <select class="sim-select" id="wordColor" onchange="updateWordPreview()">
+                        ${wordColors.map(c => `<option value="${c.value}" ${c.value === reqColor ? 'selected' : ''}>${c.name}</option>`).join('')}
+                    </select>
+                `;
+            }
+
+            const weightText = reqWeight === "bold" ? "жирный" : "обычный";
+            let taskDesc = `шрифт ${reqFont}, размер ${reqSize}px, ${weightText}`;
+            if (lvl > 100) taskDesc += `, цвет ${wordColors[lvl % wordColors.length].name}`;
+
+            return `
+                <div class="theory-text">Теория: В Word можно менять шрифт, размер, начертание и цвет текста.</div>
+                <div class="task-box">
+                    <h3>Задание:</h3>
+                    <p style="margin-bottom:6px; font-size:0.85rem;">Сделай так, чтобы текст ниже был: <b>${taskDesc}</b>.</p>
+                    <div class="word-preview" id="wordPreview" style="font-family:'Times New Roman', serif; font-size:16px; font-weight:normal; color:black;">
+                        Информатика — это класс!
+                    </div>
+                    <label style="font-size:0.8rem; margin-top:4px; display:block; text-align:left; color:var(--text);">Шрифт:</label>
+                    <select class="sim-select" id="wordFont" onchange="updateWordPreview()">
+                        ${wordFonts.map(f => `<option value="${f}">${f}</option>`).join('')}
+                    </select>
+                    <label style="font-size:0.8rem; margin-top:4px; display:block; text-align:left; color:var(--text);">Размер (px):</label>
+                    <input type="number" class="sim-input" id="wordSize" value="16" min="10" max="50" oninput="updateWordPreview()">
+                    <label style="font-size:0.8rem; margin-top:4px; display:block; text-align:left; color:var(--text);">Начертание:</label>
+                    <select class="sim-select" id="wordWeight" onchange="updateWordPreview()">
+                        <option value="normal">Обычный</option>
+                        <option value="bold">Жирный</option>
+                    </select>
+                    ${colorSelectHtml}
+                    <button class="main-btn" onclick="checkWord(${lvl}, '${reqFont}', ${reqSize}, '${reqWeight}', '${reqColor}')">Проверить</button>
+                    <div class="check-result" id="wordResult"></div>
+                </div>
+            `;
+        }
+
+        function updateWordPreview() {
+            const preview = document.getElementById("wordPreview");
+            const fontSel = document.getElementById("wordFont");
+            const sizeInp = document.getElementById("wordSize");
+            const weightSel = document.getElementById("wordWeight");
+            const colorSel = document.getElementById("wordColor");
+
+            preview.style.fontFamily = fontSel.value;
+            preview.style.fontSize = sizeInp.value + "px";
+            preview.style.fontWeight = weightSel.value;
+            if (colorSel) preview.style.color = colorSel.value;
+        }
+
+        function initWordEvents(lvl) {}
+
+        function checkWord(lvl, reqFont, reqSize, reqWeight, reqColor) {
+            const font = document.getElementById("wordFont").value;
+            const size = document.getElementById("wordSize").value;
+            const weight = document.getElementById("wordWeight").value;
+            const colorEl = document.getElementById("wordColor");
+            const color = colorEl ? colorEl.value : "#000000";
+            const res = document.getElementById("wordResult");
+
+            let isCorrect = (font === reqFont && size == reqSize && weight === reqWeight);
+            if (lvl > 100) {
+                isCorrect = isCorrect && (color === reqColor);
+            }
+
+            if (isCorrect) {
+                completeLevel('word', res);
+            } else {
+                res.textContent = "❌ Ошибка. Проверь настройки.";
+                res.className = "check-result check-error";
+            }
+        }
+
+        // ================= УРОВНИ POWERPOINT =================
+        const pptThemes = [
+            { title: "Мой проект про космос", icon: "🚀" },
+            { title: "Домашние животные", icon: "🐱" },
+            { title: "Мои любимые фрукты", icon: "🍎" },
+            { title: "Моя школа", icon: "🏫" },
+            { title: "Времена года", icon: "🍂" }
+        ];
+        const pptLayouts = ["Классический", "Слева текст", "Справа текст"];
+        const pptColors = [{name: "Темный", val: "#1a1a2e"}, {name: "Синий", val: "#0b1b3d"}, {name: "Фиолетовый", val: "#2d0b3d"}];
+
+        function getPPTLevel(lvl) {
+            const target = pptThemes[lvl % pptThemes.length];
+            let options = [...pptThemes];
+            const shift = lvl % options.length;
+            options = options.slice(shift).concat(options.slice(0, shift));
+
+            let extraHtml = "";
+            if (lvl > 50) {
+                extraHtml += `
+                    <label style="font-size:0.8rem; margin-top:4px; display:block; text-align:left; color:var(--text);">Макет:</label>
+                    <select class="sim-select" id="pptLayout" onchange="updatePPTPreview()">
+                        ${pptLayouts.map(l => `<option value="${l}">${l}</option>`).join('')}
+                    </select>
+                `;
+            }
+            if (lvl > 100) {
+                extraHtml += `
+                    <label style="font-size:0.8rem; margin-top:4px; display:block; text-align:left; color:var(--text);">Фон:</label>
+                    <select class="sim-select" id="pptColor" onchange="updatePPTPreview()">
+                        ${pptColors.map(c => `<option value="${c.val}">${c.name}</option>`).join('')}
+                    </select>
+                `;
+            }
+
+            return `
+                <div class="theory-text">Теория: Презентация состоит из слайдов. На слайде есть заголовок, картинка, а иногда макет и фон.</div>
+                <div class="task-box">
+                    <h3>Задание:</h3>
+                    <p style="margin-bottom:6px; font-size:0.85rem;">Собери слайд на тему: <b>"${target.title}"</b></p>
+                    
+                    <div class="ppt-slide" id="pptSlide">
+                        <h4 id="pptTitle">Заголовок</h4>
+                        <div id="pptImg" style="font-size: 40px;"></div>
+                    </div>
+
+                    <label style="font-size:0.8rem; margin-top:4px; display:block; text-align:left; color:var(--text);">Заголовок:</label>
+                    <select class="sim-select" id="pptTitleSelect" onchange="updatePPTPreview()">
+                        <option value="">-- Выбери --</option>
+                        ${options.map(o => `<option value="${o.title}">${o.title}</option>`).join('')}
+                    </select>
+
+                    <label style="font-size:0.8rem; margin-top:4px; display:block; text-align:left; color:var(--text);">Картинка:</label>
+                    <select class="sim-select" id="pptImgSelect" onchange="updatePPTPreview()">
+                        <option value="">-- Выбери --</option>
+                        ${options.map(o => `<option value="${o.icon}">${o.icon} (${o.title})</option>`).join('')}
+                    </select>
+                    ${extraHtml}
+                    <button class="main-btn" onclick="checkPPT(${lvl}, '${target.title}', '${target.icon}')">Проверить</button>
+                    <div class="check-result" id="pptResult"></div>
+                </div>
+            `;
+        }
+
+        function updatePPTPreview() {
+            const titleSel = document.getElementById("pptTitleSelect");
+            const imgSel = document.getElementById("pptImgSelect");
+            const slide = document.getElementById("pptSlide");
+            
+            document.getElementById("pptTitle").innerText = titleSel.value || "Заголовок";
+            document.getElementById("pptImg").innerText = imgSel.value || "";
+            
+            const layoutEl = document.getElementById("pptLayout");
+            if (layoutEl) {
+                if (layoutEl.value === "Слева текст") slide.style.alignItems = "flex-start";
+                else if (layoutEl.value === "Справа текст") slide.style.alignItems = "flex-end";
+                else slide.style.alignItems = "center";
+            }
+            
+            const colorEl = document.getElementById("pptColor");
+            if (colorEl) {
+                slide.style.background = colorEl.value;
+            }
+        }
+
+        function initPPT(lvl) {}
+
+        function checkPPT(lvl, reqTitle, reqIcon) {
+            const title = document.getElementById("pptTitleSelect").value;
+            const img = document.getElementById("pptImgSelect").value;
+            const res = document.getElementById("pptResult");
+
+            let isCorrect = (title === reqTitle && img === reqIcon);
+            
+            if (lvl > 50) {
+                const layout = document.getElementById("pptLayout").value;
+                if (!layout) isCorrect = false; 
+            }
+
+            if (isCorrect) {
+                completeLevel('powerpoint', res);
+            } else {
+                res.textContent = "❌ Ошибка. Элементы не соответствуют теме.";
+                res.className = "check-result check-error";
+            }
+        }
+
+        // ================= УРОВНИ EXCEL =================
+        function getExcelLevel(lvl) {
+            const a = Math.floor(Math.random() * 20) + 1;
+            const b = Math.floor(Math.random() * 20) + 1;
+            
+            let formula = "=B1+B2";
+            let taskDesc = "посчитать сумму B1 и B2";
+            
+            if (lvl > 50) {
+                formula = "=B1*B2";
+                taskDesc = "умножить B1 на B2";
+            }
+            if (lvl > 100) {
+                formula = "=B1-B2";
+                taskDesc = "вычесть из B1 число B2";
+            }
+
+            if (lvl > 150) {
+                return `
+                    <div class="theory-text">Теория: Функция =СРЗНАЧ() вычисляет среднее арифметическое.</div>
+                    <div class="task-box">
+                        <h3>Задание:</h3>
+                        <p style="margin-bottom:6px; font-size:0.85rem;">Напиши формулу для среднего значения трех ячеек.</p>
+                        
+                        <table class="excel-table">
+                            <tr><th></th><th>A</th><th>B</th></tr>
+                            <tr><td>1</td><td>Товар 1</td><td>${a}</td></tr>
+                            <tr><td>2</td><td>Товар 2</td><td>${b}</td></tr>
+                            <tr><td>3</td><td>Товар 3</td><td>${a+b}</td></tr>
+                            <tr><td>4</td><td>Ср.знач:</td><td><input type="text" id="excelCell" placeholder="=?" autocomplete="off"></td></tr>
+                        </table>
+
+                        <button class="main-btn" onclick="checkExcelHard(${lvl})">Проверить</button>
+                        <div class="check-result" id="excelResult"></div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="theory-text">Теория: Формулы в Excel начинаются со знака = (равно).</div>
+                <div class="task-box">
+                    <h3>Задание:</h3>
+                    <p style="margin-bottom:6px; font-size:0.85rem;">В ячейке B3 напиши формулу, чтобы ${taskDesc}.</p>
+                    
+                    <table class="excel-table">
+                        <tr><th></th><th>A</th><th>B</th></tr>
+                        <tr><td>1</td><td>Товар 1</td><td>${a}</td></tr>
+                        <tr><td>2</td><td>Товар 2</td><td>${b}</td></tr>
+                        <tr><td>3</td><td>Итого:</td><td><input type="text" id="excelCell" placeholder="=?" autocomplete="off"></td></tr>
+                    </table>
+
+                    <button class="main-btn" onclick="checkExcel(${lvl}, '${formula}')">Проверить</button>
+                    <div class="check-result" id="excelResult"></div>
+                </div>
+            `;
+        }
+
+        function initExcel(lvl) {}
+
+        function checkExcel(lvl, expectedFormula) {
+            const val = document.getElementById("excelCell").value.trim().replace(/\s/g, '').toUpperCase();
+            const res = document.getElementById("excelResult");
+            
+            let altFormula = "";
+            if (expectedFormula === "=B1+B2") altFormula = "=B2+B1";
+            if (expectedFormula === "=B1*B2") altFormula = "=B2*B1";
+
+            if (val === expectedFormula || val === altFormula) {
+                completeLevel('excel', res);
+            } else {
+                res.textContent = "❌ Ошибка. Формула неверна.";
+                res.className = "check-result check-error";
+            }
+        }
+
+        function checkExcelHard(lvl) {
+            const val = document.getElementById("excelCell").value.trim().replace(/\s/g, '').toUpperCase();
+            const res = document.getElementById("excelResult");
+            
+            if (val === "=СРЗНАЧ(B1:B3)") {
+                completeLevel('excel', res);
+            } else {
+                res.textContent = "❌ Ошибка. Нужна функция =СРЗНАЧ(B1:B3).";
+                res.className = "check-result check-error";
+            }
+        }
+
+        // ================= УРОВНИ PAINT =================
+        const simplePatterns5 = [
+            ["11111", "00100", "00100", "00100", "00100"], // Буква Т
+            ["00100", "00100", "11111", "00100", "00100"], // Крестик
+            ["01110", "10001", "10001", "10001", "01110"], // Круг
+            ["00100", "01110", "11111", "00100", "00100"], // Стрелка
+            ["01010", "11111", "11111", "01110", "00100"]  // Сердечко
+        ];
+        
+        const complexPatterns7 = [
+            ["0011100", "0111110", "1111111", "1111111", "0111110", "0011100", "0001000"], // Ромб
+            ["0100010", "1110111", "1111111", "0111110", "0011100", "0001000", "0000000"], // Звезда
+            ["1111111", "1000001", "1000001", "1000001", "1000001", "1000001", "1111111"], // Рамка
+            ["0011100", "0111110", "1101011", "1000001", "1101011", "0111110", "0011100"]  // Смайлик
+        ];
+
+        function getPaintLevel(lvl) {
+            let patternStr, gridSize;
+            
+            if (lvl <= 100) {
+                gridSize = 5;
+                patternStr = simplePatterns5[(lvl - 1) % simplePatterns5.length];
+            } else {
+                gridSize = 7;
+                patternStr = complexPatterns7[(lvl - 1) % complexPatterns7.length];
+            }
+
+            let gridHtml = "";
+            for (let i = 0; i < gridSize * gridSize; i++) {
+                gridHtml += `<div class="paint-cell" onclick="this.classList.toggle('active')"></div>`;
+            }
+
+            const correctPattern = [];
+            let totalToPaint = 0;
+            patternStr.forEach(row => {
+                for (let char of row) {
+                    const val = parseInt(char);
+                    correctPattern.push(val);
+                    if (val === 1) totalToPaint++;
+                }
+            });
+
+            let hintHtml = `<div class="hint-grid" style="grid-template-columns: repeat(${gridSize}, 24px);">`;
+            patternStr.forEach(row => {
+                for (let char of row) {
+                    if (char === '1') hintHtml += `<div class="hint-cell-white" style="width:20px; height:20px;"></div>`;
+                    else hintHtml += `<div class="hint-cell-grey" style="width:20px; height:20px;"></div>`;
+                }
+            });
+            hintHtml += `</div>`;
+
+            window.currentPaintPattern = correctPattern;
+            window.currentPaintSize = gridSize;
+
+            return `
+                <div class="theory-text">Теория: В Paint можно закрашивать пиксели. Твоя задача — повторить фигуру по образцу.</div>
+                <div class="task-box">
+                    <h3>Задание:</h3>
+                    <p style="margin-bottom:6px; font-size:0.85rem; font-weight:bold; color:var(--neon-cyan);">
+                        Закрасьте БЕЛЫЕ клетки!
+                    </p>
+                    
+                    <div style="text-align:center; margin-bottom:8px;">
+                        ${hintHtml}
+                    </div>
+                    
+                    <div class="paint-grid-container">
+                        <div class="paint-grid" style="grid-template-columns: repeat(${gridSize}, 25px);" id="paintGrid">
+                            ${gridHtml}
+                        </div>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted); margin-bottom:6px; padding:0 10px;">
+                        <span>Нужно: ${totalToPaint}</span>
+                        <span id="paintCounter">Закрашено: 0</span>
+                    </div>
+
+                    <div style="display:flex; gap:8px;">
+                        <button class="main-btn" style="background:transparent; border:2px solid var(--neon-cyan); color:var(--neon-cyan); box-shadow:none;" onclick="clearPaint()">Очистить</button>
+                        <button class="main-btn" onclick="checkPaint(${lvl})">Проверить</button>
+                    </div>
+                    <div class="check-result" id="paintResult"></div>
+                </div>
+            `;
+        }
+
+        function initPaint(lvl) {
+            const cells = document.querySelectorAll('.paint-cell');
+            const counter = document.getElementById('paintCounter');
+            
+            cells.forEach(cell => {
+                cell.addEventListener('click', () => {
+                    let activeCount = 0;
+                    cells.forEach(c => { if(c.classList.contains('active')) activeCount++; });
+                    counter.innerText = `Закрашено: ${activeCount}`;
+                });
+            });
+        }
+
+        function clearPaint() {
+            const cells = document.querySelectorAll('.paint-cell');
+            cells.forEach(cell => {
+                cell.classList.remove('active');
+            });
+            document.getElementById("paintResult").textContent = "";
+            document.getElementById("paintCounter").innerText = "Закрашено: 0";
+        }
+
+        function checkPaint(lvl) {
+            const cells = document.querySelectorAll('.paint-cell');
+            const correctPattern = window.currentPaintPattern;
+            
+            let isCorrect = true;
+            cells.forEach((cell, index) => {
+                const isActive = cell.classList.contains('active');
+                if ((correctPattern[index] === 1 && !isActive) || (correctPattern[index] === 0 && isActive)) {
+                    isCorrect = false;
+                }
+            });
+
+            const res = document.getElementById("paintResult");
+            if (isCorrect) {
+                completeLevel('paint', res);
+            } else {
+                res.textContent = "❌ Ошибка. Рисунок не совпадает с образцом.";
+                res.className = "check-result check-error";
+            }
+        }
+
+    </script>
+</body>
+</html>
