@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Уроки по информатике</title>
+    <title>Уроки по информатике — 200 уровней</title>
 
     <style>
         :root {
@@ -48,10 +48,7 @@
                 inset 0 0 22px rgba(0, 240, 255, 0.08);
             text-align: center;
             position: relative;
-            /* overflow: hidden; УБРАНО, чтобы ничего не обрезалось и не выпирало */
         }
-
-        /* Убрана полоска, которая выпирала (::before) */
 
         .change-name {
             position: absolute;
@@ -192,7 +189,6 @@
             margin-bottom: 0;
         }
 
-        /* ===== Оверлеи ===== */
         .overlay {
             position: fixed;
             inset: 0;
@@ -216,7 +212,6 @@
             max-width: 480px;
             padding: 20px;
             background: linear-gradient(160deg, #0b0f1e, #070a16);
-            /* Заменили выпирающую полоску на аккуратную обводку */
             border: 2px solid var(--neon-magenta);
             border-radius: 18px;
             box-shadow: 0 0 22px rgba(255, 43, 214, 0.5), inset 0 0 22px rgba(255, 43, 214, 0.08);
@@ -224,8 +219,9 @@
             max-height: 95vh;
             display: flex;
             flex-direction: column;
-            /* overflow: hidden; УБРАНО, чтобы ничего не выпирало */
         }
+
+        .overlay-card.wide { max-width: 700px; }
 
         .overlay-card h2 {
             margin: 0 0 8px;
@@ -243,7 +239,6 @@
             text-align: left;
         }
 
-        /* Инпут для имени */
         input[type="text"].name-input {
             width: 100%;
             padding: 12px 16px;
@@ -264,20 +259,16 @@
             box-shadow: 0 0 16px rgba(157, 255, 0, 0.55);
         }
 
-        /* Скролл для урока */
         .lesson-scroll-area {
             overflow-y: auto;
             padding-right: 5px;
             flex-grow: 1;
-            scrollbar-width: none; /* Firefox */
-            -ms-overflow-style: none; /* IE и Edge */
+            scrollbar-width: none;
+            -ms-overflow-style: none;
         }
 
-        .lesson-scroll-area::-webkit-scrollbar {
-            display: none; /* Chrome, Safari, Edge */
-        }
+        .lesson-scroll-area::-webkit-scrollbar { display: none; }
 
-        /* Шапка с выбором уровня */
         .level-header {
             display: flex;
             justify-content: space-between;
@@ -288,7 +279,7 @@
             border-radius: 8px;
             border: 1px solid var(--neon-cyan);
         }
-        
+
         .level-select {
             appearance: none;
             -webkit-appearance: none;
@@ -308,16 +299,9 @@
             background-size: 14px;
         }
 
-        select option {
-            background-color: var(--panel);
-            color: var(--text);
-        }
+        select option { background-color: var(--panel); color: var(--text); }
 
-        .difficulty-stars {
-            color: var(--neon-lime);
-            font-size: 0.9rem;
-            margin-left: 5px;
-        }
+        .difficulty-stars { color: var(--neon-lime); font-size: 0.9rem; margin-left: 5px; }
 
         .theory-text {
             background: rgba(0, 240, 255, 0.05);
@@ -338,13 +322,8 @@
             margin-bottom: 10px;
         }
 
-        .task-box h3 {
-            margin: 0 0 8px;
-            font-size: 0.95rem;
-            color: var(--neon-magenta);
-        }
+        .task-box h3 { margin: 0 0 8px; font-size: 0.95rem; color: var(--neon-magenta); }
 
-        /* Исправленный крестик */
         .close-btn {
             position: absolute;
             top: 12px;
@@ -365,13 +344,8 @@
             box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
         }
 
-        .close-btn:hover { 
-            background: var(--neon-cyan);
-            color: var(--bg);
-            box-shadow: 0 0 15px var(--neon-cyan);
-        }
+        .close-btn:hover { background: var(--neon-cyan); color: var(--bg); box-shadow: 0 0 15px var(--neon-cyan); }
 
-        /* Стили для симуляторов */
         .sim-input, .sim-select {
             width: 100%;
             padding: 8px 10px;
@@ -391,93 +365,480 @@
         }
         .sim-input:focus, .sim-select:focus { border-color: var(--neon-cyan); outline: none; }
 
-        /* Word Simulator */
-        .word-preview {
-            background: white;
-            color: black;
-            padding: 8px;
-            border-radius: 4px;
-            margin-bottom: 8px;
-            min-height: 40px;
-            font-size: 16px;
+        /* ===== Word ===== */
+        .word-editor {
+            background: #ffffff;
+            color: #000000;
+            padding: 14px 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
             font-family: "Times New Roman", serif;
-            transition: all 0.2s;
+            font-size: 18px;
+            line-height: 1.8;
             text-align: center;
+            user-select: none;
+        }
+        .word-item {
+            display: inline-block;
+            padding: 2px 5px;
+            margin: 2px;
+            border-radius: 5px;
+            border: 1px dashed transparent;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .word-item:hover { border-color: #aaaaaa; }
+        .word-item.selected {
+            border-color: #ff2bd6;
+            background: rgba(255, 43, 214, 0.15);
+            box-shadow: 0 0 0 2px rgba(255, 43, 214, 0.35);
+        }
+        .word-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+        .tool-btn {
+            font-family: "Consolas", "Courier New", monospace;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 7px 11px;
+            color: var(--neon-cyan);
+            background: rgba(0, 240, 255, 0.06);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .tool-btn:hover { background: rgba(0, 240, 255, 0.18); }
+        .tool-btn.color-btn { width: 34px; height: 32px; padding: 0; border-width: 2px; }
+        .word-toolbar .sim-select {
+            width: auto;
+            margin-bottom: 0;
+            font-size: 0.8rem;
+            padding: 6px 24px 6px 8px;
+        }
+
+        /* ============ POWERPOINT ============ */
+        .ppt-window {
+            background: #f3f3f3;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+            font-family: "Calibri", "Segoe UI", sans-serif;
+            color: #333;
+            text-align: left;
+            margin-bottom: 10px;
+        }
+
+        .ppt-title-bar {
+            background: #D24726;
+            color: #fff;
+            padding: 5px 10px;
+            font-size: 0.68rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .ppt-win-controls { display: flex; gap: 10px; font-size: 0.75rem; opacity: 0.9; }
+
+        .ppt-tabs {
+            background: #D24726;
+            display: flex;
+            padding: 0 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .ppt-tabs::-webkit-scrollbar { display: none; }
+        .ppt-tab {
+            color: rgba(255, 255, 255, 0.85);
+            padding: 5px 10px;
+            font-size: 0.65rem;
+            cursor: pointer;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            user-select: none;
+            transition: background 0.15s;
+        }
+        .ppt-tab:hover { background: rgba(255, 255, 255, 0.12); }
+        .ppt-tab.active {
+            color: #fff;
+            border-bottom-color: #fff;
+            font-weight: 600;
+        }
+
+        .ppt-ribbon {
+            background: #fafafa;
+            padding: 4px 6px;
+            display: flex;
+            gap: 10px;
+            border-bottom: 1px solid #d0d0d0;
+            min-height: 56px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            align-items: stretch;
+        }
+        .ppt-ribbon::-webkit-scrollbar { display: none; }
+
+        .ppt-ribbon-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 6px;
+            border-right: 1px solid #e0e0e0;
+            min-height: 52px;
+            justify-content: center;
+        }
+        .ppt-ribbon-group:last-child { border-right: none; }
+        .ppt-ribbon-group-label {
+            font-size: 0.45rem;
+            color: #888;
+            margin-top: 2px;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+        .ppt-ribbon-items {
+            display: flex;
+            gap: 2px;
+            flex: 1;
+            align-items: center;
+        }
+
+        .ppt-ribbon-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 3px 4px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.5rem;
+            color: #555;
+            transition: all 0.15s;
+            min-width: 40px;
+            gap: 1px;
+            font-family: inherit;
+        }
+        .ppt-ribbon-btn:hover {
+            background: #fff3e0;
+            border-color: #ffb74d;
+        }
+        .ppt-ribbon-btn.active {
+            background: #ffe0b2;
+            border-color: #D24726;
+            color: #D24726;
+        }
+        .ppt-ribbon-btn-icon {
+            font-size: 0.9rem;
+            line-height: 1;
+        }
+        .ppt-ribbon-btn-label {
+            font-size: 0.48rem;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            max-width: 64px;
+        }
+        .ppt-ribbon-placeholder {
             display: flex;
             align-items: center;
             justify-content: center;
+            color: #aaa;
+            font-size: 0.55rem;
+            font-style: italic;
+            padding: 0 12px;
+            height: 100%;
         }
 
-        /* Excel Simulator */
-        .excel-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 8px;
-            font-family: monospace;
-            font-size: 0.9rem;
-        }
-        .excel-table th, .excel-table td {
-            border: 1px solid var(--muted);
-            padding: 4px;
-            text-align: center;
-        }
-        .excel-table th { background: rgba(0, 240, 255, 0.1); }
-        .excel-table input {
-            width: 100%;
-            background: transparent;
-            border: none;
-            color: var(--neon-lime);
-            text-align: center;
-            font-family: monospace;
-            font-size: 1rem;
-            outline: none;
-        }
-
-        /* Paint Simulator */
-        .paint-grid-container {
+        .ppt-theme-btn {
             display: flex;
-            justify-content: center;
-            margin-bottom: 8px;
-        }
-        .paint-grid {
-            display: grid;
-            gap: 2px;
-            background: #222;
-            padding: 4px;
-            border-radius: 4px;
-        }
-        .paint-cell {
-            width: 25px;
-            height: 25px;
-            background: #111;
+            flex-direction: column;
+            align-items: center;
+            padding: 2px;
+            background: transparent;
+            border: 2px solid transparent;
+            border-radius: 3px;
             cursor: pointer;
-            border: 1px solid #333;
-            transition: background 0.1s, box-shadow 0.1s;
+            transition: all 0.15s;
+            font-family: inherit;
         }
-        .paint-cell.active { 
-            background: var(--neon-cyan); 
-            box-shadow: inset 0 0 8px rgba(0,0,0,0.5), 0 0 8px var(--neon-cyan); 
+        .ppt-theme-btn:hover { border-color: #ffb74d; }
+        .ppt-theme-btn.active {
+            border-color: #D24726;
+            box-shadow: 0 0 6px rgba(210, 71, 38, 0.4);
+        }
+        .ppt-theme-preview {
+            width: 44px;
+            height: 28px;
+            border: 1px solid #333;
+            border-radius: 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+            overflow: hidden;
+            padding: 2px;
+        }
+        .ppt-theme-preview-name {
+            font-size: 0.42rem;
+            font-weight: 600;
+            line-height: 1.1;
+            text-align: center;
         }
 
-        /* PowerPoint Simulator */
-        .ppt-slide {
-            background: #1a1a2e;
-            border: 2px solid var(--muted);
-            padding: 8px;
-            border-radius: 6px;
-            min-height: 80px;
-            text-align: center;
-            margin-bottom: 8px;
+        .ppt-workarea {
+            display: flex;
+            background: #d8d8d8;
+            min-height: 180px;
+        }
+
+        .ppt-thumbs {
+            width: 90px;
+            background: #f3f3f3;
+            padding: 5px;
+            border-right: 1px solid #c8c8c8;
+            overflow-y: auto;
+            max-height: 240px;
+            scrollbar-width: thin;
+            flex-shrink: 0;
+        }
+
+        .ppt-add-slide-btn {
+            width: 100%;
+            padding: 4px;
+            background: #fafafa;
+            border: 1px dashed #b0b0b0;
+            border-radius: 3px;
+            color: #666;
+            font-size: 0.55rem;
+            cursor: pointer;
+            margin-bottom: 5px;
+            transition: all 0.15s;
+            font-family: inherit;
+        }
+        .ppt-add-slide-btn:hover {
+            background: #ffe0b2;
+            border-color: #D24726;
+            color: #D24726;
+        }
+
+        .ppt-thumb-mini {
+            aspect-ratio: 16/9;
+            background: #fff;
+            border: 1px solid #b0b0b0;
+            border-radius: 2px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            position: relative;
+            padding: 3px 3px 3px 11px;
+            overflow: hidden;
+            font-size: 0.3rem;
+            line-height: 1.1;
+            transition: border-color 0.15s;
+        }
+        .ppt-thumb-mini:hover { border-color: #888; }
+        .ppt-thumb-mini.active {
+            border: 2px solid #D24726;
+            padding: 2px 2px 2px 10px;
+        }
+        .ppt-thumb-num {
+            position: absolute;
+            left: 2px;
+            top: 2px;
+            font-size: 0.45rem;
+            color: #666;
+            font-weight: 600;
+        }
+        .ppt-thumb-title {
+            font-weight: 700;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+            margin-top: 2px;
+        }
+        .ppt-thumb-sub {
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        .ppt-thumb-delete {
+            position: absolute;
+            top: 1px;
+            right: 1px;
+            width: 13px;
+            height: 13px;
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 0.55rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            line-height: 1;
+        }
+        .ppt-thumb-mini:hover .ppt-thumb-delete { display: flex; }
+        .ppt-thumb-delete:hover { background: #ff2b2b; }
+
+        .ppt-canvas-area {
+            flex: 1;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #d8d8d8;
+            min-width: 0;
+        }
+        .ppt-slide-wrap {
+            width: 100%;
+            max-width: 320px;
+            aspect-ratio: 16/9;
+            background: #fff;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: center;
-            transition: all 0.3s;
+            padding: 10px 12px;
+            gap: 5px;
+            transition: background 0.2s;
         }
-        .ppt-slide h4 { margin: 0 0 6px; font-size: 1rem; color: white; }
-        .ppt-slide img { max-width: 50px; max-height: 50px; border-radius: 4px; }
 
-        /* Статусы проверки */
+        .ppt-slide-title-input {
+            width: 100%;
+            background: transparent;
+            border: 1.5px dashed #c0c0c0;
+            padding: 5px 8px;
+            text-align: center;
+            font-family: "Calibri", "Segoe UI", sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #333;
+            border-radius: 3px;
+            outline: none;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .ppt-slide-title-input::placeholder { color: #999; font-style: italic; font-weight: 400; }
+        .ppt-slide-title-input:focus { border-color: #D24726; background: #fff8f5; }
+        .ppt-slide-title-input.has-text { border-color: transparent; background: transparent; }
+
+        .ppt-slide-subtitle-input {
+            width: 100%;
+            background: transparent;
+            border: 1.5px dashed #c0c0c0;
+            padding: 5px 8px;
+            text-align: center;
+            font-family: "Calibri", "Segoe UI", sans-serif;
+            font-size: 0.68rem;
+            color: #666;
+            border-radius: 3px;
+            outline: none;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .ppt-slide-subtitle-input::placeholder { color: #999; font-style: italic; }
+        .ppt-slide-subtitle-input:focus { border-color: #D24726; background: #fff8f5; }
+        .ppt-slide-subtitle-input.has-text { border-color: transparent; background: transparent; }
+
+        .ppt-status-bar {
+            background: #f3f3f3;
+            border-top: 1px solid #d0d0d0;
+            padding: 3px 10px;
+            font-size: 0.58rem;
+            color: #666;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Анимации для слайда */
+        @keyframes ppt-fade { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes ppt-fly { from { transform: translateX(-100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes ppt-zoom { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @keyframes ppt-spin { from { transform: rotate(-360deg); opacity: 0; } to { transform: rotate(0); opacity: 1; } }
+
+        .ppt-anim-appear { animation: ppt-fade 0.35s ease; }
+        .ppt-anim-fade { animation: ppt-fade 0.6s ease; }
+        .ppt-anim-fly { animation: ppt-fly 0.5s ease; }
+        .ppt-anim-zoom { animation: ppt-zoom 0.5s ease; }
+        .ppt-anim-spin { animation: ppt-spin 0.7s ease; }
+
+        .ppt-slide-wrap.transition-fade { animation: ppt-fade 0.4s ease; }
+        .ppt-slide-wrap.transition-fly { animation: ppt-fly 0.5s ease; }
+        .ppt-slide-wrap.transition-zoom { animation: ppt-zoom 0.45s ease; }
+
+        /* ===== Excel ===== */
+        .excel-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-family: monospace; font-size: 0.9rem; }
+        .excel-table th, .excel-table td { border: 1px solid var(--muted); padding: 4px; text-align: center; }
+        .excel-table th { background: rgba(0, 240, 255, 0.1); }
+        .excel-table td.num { color: var(--neon-lime); }
+        .formula-bar {
+            background: rgba(0,0,0,0.35);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-family: "Consolas", monospace;
+            font-size: 1rem;
+            color: var(--neon-lime);
+            margin-bottom: 8px;
+            min-height: 38px;
+            text-align: left;
+            word-break: break-all;
+        }
+        .formula-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+
+        /* ===== Paint ===== */
+        .paint-canvas {
+            display: block;
+            margin: 0 auto 12px;
+            background: #0a0e1a;
+            border-radius: 8px;
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+        }
+        .paint-region {
+            stroke: #7f8db3;
+            stroke-width: 2;
+            cursor: pointer;
+            transition: stroke 0.2s, stroke-width 0.2s;
+        }
+        .paint-region:hover { stroke: var(--neon-cyan); stroke-width: 3; }
+        .paint-region.solved { cursor: default; stroke: #05060f; stroke-width: 2; }
+        @keyframes paint-shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+        .paint-region.shake { animation: paint-shake 0.3s ease; }
+        .paint-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 10px;
+        }
+        .paint-color-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 3px solid #333;
+            cursor: pointer;
+            transition: all 0.15s;
+            padding: 0;
+        }
+        .paint-color-btn:hover { transform: scale(1.1); }
+        .paint-color-btn.active {
+            border-color: var(--neon-lime);
+            box-shadow: 0 0 15px var(--neon-lime), 0 0 30px rgba(157, 255, 0, 0.4);
+            transform: scale(1.15);
+        }
+
         .check-result {
             margin-top: 8px;
             font-weight: bold;
@@ -488,31 +849,11 @@
         }
         .check-success { color: var(--neon-lime); text-shadow: 0 0 10px var(--neon-lime); }
         .check-error { color: var(--error); text-shadow: 0 0 10px var(--error); }
-
-        /* Подсказка для Paint */
-        .hint-grid {
-            display: inline-grid;
-            gap: 2px;
-            margin: 0 auto 8px;
-            background: #222;
-            padding: 3px;
-            border-radius: 4px;
-        }
-        .hint-cell-white {
-            background: #ffffff;
-            box-shadow: 0 0 8px #ffffff;
-            border-radius: 2px;
-        }
-        .hint-cell-grey {
-            background: #444;
-            border-radius: 2px;
-        }
     </style>
 </head>
 <body>
     <main class="card">
         <button class="change-name" id="changeName">Сменить имя</button>
-        
         <div class="avatar">💻</div>
         <h1 id="greeting">Привет, друг!</h1>
         <p class="role" id="subGreeting">Привет, друг, давай позанимаемся</p>
@@ -529,19 +870,17 @@
         <p id="hello"></p>
     </main>
 
-    <!-- Окно регистрации -->
     <div class="overlay hidden" id="regOverlay">
         <div class="overlay-card" style="max-width: 360px;">
             <h2>Регистрация</h2>
-            <p>Введите имя, чтобы начать</p>
+            <p>// введите имя, чтобы начать</p>
             <input type="text" class="name-input" id="nameInput" placeholder="Ваше имя..." maxlength="24" autocomplete="off">
             <button class="main-btn" id="saveName">Продолжить</button>
         </div>
     </div>
 
-    <!-- Окно урока -->
     <div class="overlay hidden" id="lessonOverlay">
-        <div class="overlay-card">
+        <div class="overlay-card" id="lessonCard">
             <button class="close-btn" onclick="closeLesson()">✕</button>
             <div class="lesson-scroll-area" id="lessonContent"></div>
         </div>
@@ -557,7 +896,7 @@
         function applyName(rawName) {
             const name = (rawName || "").trim() || "друг";
             greeting.textContent = `Привет, ${name}!`;
-            subGreeting.textContent = `Давай позанимаемся`;
+            subGreeting.textContent = `Привет, ${name}, давай позанимаемся`;
         }
         function showOverlay() {
             regOverlay.classList.remove("hidden");
@@ -586,14 +925,9 @@
             n++;
         });
 
-        // ===== Состояние игры (Прогресс) =====
+        // ===== Прогресс =====
         const MAX_LEVEL = 200;
-        let progress = {
-            word: 1,
-            powerpoint: 1,
-            excel: 1,
-            paint: 1
-        };
+        let progress = { word: 1, powerpoint: 1, excel: 1, paint: 1 };
 
         const savedProgress = localStorage.getItem("lessonsProgress");
         if (savedProgress) {
@@ -616,25 +950,23 @@
         // ===== Логика уроков =====
         const lessonOverlay = document.getElementById("lessonOverlay");
         const lessonContent = document.getElementById("lessonContent");
+        const lessonCard = document.getElementById("lessonCard");
         let currentLessonType = null;
         let currentLevelNum = 1;
 
         function openLesson(type) {
             currentLessonType = type;
+            if (type === 'powerpoint') lessonCard.classList.add('wide');
+            else lessonCard.classList.remove('wide');
+
             let startLevel = progress[type];
             if (startLevel > MAX_LEVEL) startLevel = MAX_LEVEL;
-            
             loadLevel(type, startLevel);
             lessonOverlay.classList.remove("hidden");
         }
 
-        function closeLesson() {
-            lessonOverlay.classList.add("hidden");
-        }
-
-        lessonOverlay.addEventListener("click", function(e) {
-            if (e.target === lessonOverlay) closeLesson();
-        });
+        function closeLesson() { lessonOverlay.classList.add("hidden"); }
+        lessonOverlay.addEventListener("click", function(e) { if (e.target === lessonOverlay) closeLesson(); });
 
         function getDifficulty(lvl) {
             if (lvl <= 50) return { stars: "⭐", text: "Легко" };
@@ -648,7 +980,6 @@
             for (let i = 1; i <= MAX_LEVEL; i++) {
                 let isCompleted = i < progress[type];
                 let isCurrent = i === currentLvl;
-                
                 if (i > progress[type]) {
                     optionsHtml += `<option value="${i}" disabled>Уровень ${i} (закрыт)</option>`;
                 } else {
@@ -658,9 +989,7 @@
                     optionsHtml += `<option value="${i}" ${isCurrent ? 'selected' : ''}>${label}</option>`;
                 }
             }
-
             const diff = getDifficulty(currentLvl);
-
             return `
                 <div class="level-header">
                     <span style="font-size:0.8rem; color:var(--muted);">Тема: ${type.toUpperCase()} <span class="difficulty-stars">${diff.stars}</span></span>
@@ -674,22 +1003,14 @@
         function loadLevel(type, levelNum) {
             levelNum = parseInt(levelNum);
             currentLevelNum = levelNum;
-            
-            if (levelNum > progress[type]) {
-                levelNum = progress[type];
-                currentLevelNum = levelNum;
-            }
-
+            if (levelNum > progress[type]) { levelNum = progress[type]; currentLevelNum = levelNum; }
             const headerHtml = renderLevelHeader(type, levelNum);
-            
             let contentHtml = "";
             if (type === 'word') contentHtml = getWordLevel(levelNum);
             if (type === 'powerpoint') contentHtml = getPPTLevel(levelNum);
             if (type === 'excel') contentHtml = getExcelLevel(levelNum);
             if (type === 'paint') contentHtml = getPaintLevel(levelNum);
-
             lessonContent.innerHTML = headerHtml + contentHtml;
-            
             if (type === 'word') initWordEvents(levelNum);
             if (type === 'powerpoint') initPPT(levelNum);
             if (type === 'excel') initExcel(levelNum);
@@ -699,437 +1020,954 @@
         function completeLevel(type, resultEl) {
             resultEl.textContent = "✅ Успех! Уровень пройден.";
             resultEl.className = "check-result check-success";
-            
             if (currentLevelNum >= progress[type]) {
                 progress[type] = currentLevelNum + 1;
-                if (progress[type] > MAX_LEVEL) progress[type] = MAX_LEVEL; 
+                if (progress[type] > MAX_LEVEL) progress[type] = MAX_LEVEL;
                 saveProgress();
             }
-
             setTimeout(() => {
-                if (currentLevelNum < MAX_LEVEL) {
-                    loadLevel(type, currentLevelNum + 1);
-                } else {
-                    resultEl.textContent = "🏆 Поздравляем! Вы прошли все 200 уровней!";
-                }
+                if (currentLevelNum < MAX_LEVEL) loadLevel(type, currentLevelNum + 1);
+                else resultEl.textContent = "🏆 Поздравляем! Вы прошли все 200 уровней!";
             }, 1200);
         }
 
-        // ================= УРОВНИ WORD =================
+        function normColor(v) { const d = document.createElement('div'); d.style.color = v; return d.style.color; }
+        function normFont(v) { const d = document.createElement('div'); d.style.fontFamily = v; return d.style.fontFamily; }
+        function shuffle(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+        function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+        // ================= WORD (без изменений) =================
         const wordFonts = ["Arial", "Courier New", "Verdana", "Georgia", "Tahoma"];
         const wordColors = [
-            { name: "Черный", value: "#000000" },
+            { name: "Чёрный", value: "#000000" },
             { name: "Красный", value: "#ff0000" },
             { name: "Синий", value: "#0000ff" },
-            { name: "Зеленый", value: "#00aa00" }
+            { name: "Зелёный", value: "#00aa00" }
         ];
-        
+        const wordSentences = [
+            ["Информатика", "—", "это", "интересно", "и", "полезно"],
+            ["Компьютер", "состоит", "из", "процессора", "и", "памяти"],
+            ["Текст", "можно", "форматировать", "разными", "способами", "красиво"],
+            ["Клавиатура", "нужна", "для", "ввода", "символов", "и", "чисел"]
+        ];
+
         function getWordLevel(lvl) {
-            const reqFont = wordFonts[lvl % wordFonts.length];
-            let reqSize = 14 + (lvl % 10) * 2; 
-            let reqWeight = (lvl % 2 === 0) ? "bold" : "normal";
-            let reqColor = wordColors[0].value;
-            
-            let colorSelectHtml = "";
-            if (lvl > 100) {
-                reqColor = wordColors[lvl % wordColors.length].value;
-                colorSelectHtml = `
-                    <label style="font-size:0.8rem; margin-top:4px; display:block; text-align:left; color:var(--text);">Цвет:</label>
-                    <select class="sim-select" id="wordColor" onchange="updateWordPreview()">
-                        ${wordColors.map(c => `<option value="${c.value}" ${c.value === reqColor ? 'selected' : ''}>${c.name}</option>`).join('')}
-                    </select>
-                `;
+            const words = wordSentences[(lvl - 1) % wordSentences.length];
+            const candidates = words.map((w, i) => ({ w, i })).filter(o => o.w.length > 2);
+            const pick = candidates[(lvl * 3) % candidates.length];
+            const targetIdx = pick.i;
+            const targetWord = pick.w;
+            const req = {};
+            const descr = [];
+            if (lvl <= 50) {
+                if (lvl % 2 === 0) { req.bold = true; descr.push("жирным"); }
+                else { req.italic = true; descr.push("курсивом"); }
+            } else if (lvl <= 100) {
+                req.bold = true; req.italic = true; descr.push("жирным курсивом");
+            } else if (lvl <= 150) {
+                const col = wordColors[1 + (lvl % 3)];
+                req.bold = true; req.color = col.value;
+                descr.push("жирным", "цветом «" + col.name + "»");
+            } else {
+                const col = wordColors[1 + (lvl % 3)];
+                const fnt = wordFonts[lvl % wordFonts.length];
+                req.bold = true; req.italic = true; req.color = col.value; req.font = fnt;
+                descr.push("жирным курсивом", "цветом «" + col.name + "»", "шрифтом " + fnt);
             }
-
-            const weightText = reqWeight === "bold" ? "жирный" : "обычный";
-            let taskDesc = `шрифт ${reqFont}, размер ${reqSize}px, ${weightText}`;
-            if (lvl > 100) taskDesc += `, цвет ${wordColors[lvl % wordColors.length].name}`;
-
-            return `
-                <div class="theory-text">Теория: В Word можно менять шрифт, размер, начертание и цвет текста.</div>
-                <div class="task-box">
-                    <h3>Задание:</h3>
-                    <p style="margin-bottom:6px; font-size:0.85rem;">Сделай так, чтобы текст ниже был: <b>${taskDesc}</b>.</p>
-                    <div class="word-preview" id="wordPreview" style="font-family:'Times New Roman', serif; font-size:16px; font-weight:normal; color:black;">
-                        Информатика — это класс!
-                    </div>
-                    <label style="font-size:0.8rem; margin-top:4px; display:block; text-align:left; color:var(--text);">Шрифт:</label>
-                    <select class="sim-select" id="wordFont" onchange="updateWordPreview()">
+            window.wordTargetIdx = targetIdx;
+            window.wordReq = req;
+            const sentenceHtml = words
+                .map((w, i) => `<span class="word-item" data-i="${i}" style="font-family:'Times New Roman', serif; font-weight:normal; font-style:normal; color:#000000;">${w}</span>`)
+                .join(' ');
+            const toolbarHtml = `
+                <div class="word-toolbar">
+                    <button class="tool-btn" onclick="wordToggle('bold')" title="Жирный">Ж</button>
+                    <button class="tool-btn" onclick="wordToggle('italic')" title="Курсив">К</button>
+                    <select class="sim-select" id="wFontSel" onchange="wordSetFont(this.value)">
+                        <option value="">Шрифт…</option>
                         ${wordFonts.map(f => `<option value="${f}">${f}</option>`).join('')}
                     </select>
-                    <label style="font-size:0.8rem; margin-top:4px; display:block; text-align:left; color:var(--text);">Размер (px):</label>
-                    <input type="number" class="sim-input" id="wordSize" value="16" min="10" max="50" oninput="updateWordPreview()">
-                    <label style="font-size:0.8rem; margin-top:4px; display:block; text-align:left; color:var(--text);">Начертание:</label>
-                    <select class="sim-select" id="wordWeight" onchange="updateWordPreview()">
-                        <option value="normal">Обычный</option>
-                        <option value="bold">Жирный</option>
-                    </select>
-                    ${colorSelectHtml}
-                    <button class="main-btn" onclick="checkWord(${lvl}, '${reqFont}', ${reqSize}, '${reqWeight}', '${reqColor}')">Проверить</button>
+                    ${wordColors.map(c => `<button class="tool-btn color-btn" style="background:${c.value}; border-color:${c.value};" onclick="wordSetColor('${c.value}')" title="${c.name}"></button>`).join('')}
+                    <button class="tool-btn" onclick="wordResetFormat()" title="Сбросить формат">Сброс</button>
+                </div>
+            `;
+            return `
+                <div class="theory-text">Теория: сначала выдели слово (нажми на него), затем примени форматирование кнопками панели — как в настоящем Word.</div>
+                <div class="task-box">
+                    <h3>Задание:</h3>
+                    <p style="margin-bottom:8px; font-size:0.85rem;">
+                        Выдели слово <b>«${targetWord}»</b> и сделай его: <b>${descr.join(", ")}</b>.
+                    </p>
+                    <div class="word-editor" id="wordEditor">${sentenceHtml}</div>
+                    ${toolbarHtml}
+                    <button class="main-btn" onclick="checkWord()">Проверить</button>
                     <div class="check-result" id="wordResult"></div>
                 </div>
             `;
         }
 
-        function updateWordPreview() {
-            const preview = document.getElementById("wordPreview");
-            const fontSel = document.getElementById("wordFont");
-            const sizeInp = document.getElementById("wordSize");
-            const weightSel = document.getElementById("wordWeight");
-            const colorSel = document.getElementById("wordColor");
-
-            preview.style.fontFamily = fontSel.value;
-            preview.style.fontSize = sizeInp.value + "px";
-            preview.style.fontWeight = weightSel.value;
-            if (colorSel) preview.style.color = colorSel.value;
+        function initWordEvents(lvl) {
+            const box = document.getElementById('wordEditor');
+            if (!box) return;
+            box.querySelectorAll('.word-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    box.querySelectorAll('.word-item').forEach(w => w.classList.remove('selected'));
+                    el.classList.add('selected');
+                });
+            });
+        }
+        function wordGetSelected() { return document.querySelector('.word-item.selected'); }
+        function wordToggle(prop) {
+            const sel = wordGetSelected();
+            const res = document.getElementById('wordResult');
+            if (!sel) { res.textContent = '⚠ Сначала нажми на слово в тексте'; res.className = 'check-result check-error'; return; }
+            if (prop === 'bold') sel.style.fontWeight = (sel.style.fontWeight === 'bold') ? 'normal' : 'bold';
+            if (prop === 'italic') sel.style.fontStyle = (sel.style.fontStyle === 'italic') ? 'normal' : 'italic';
+        }
+        function wordSetColor(hex) {
+            const sel = wordGetSelected();
+            const res = document.getElementById('wordResult');
+            if (!sel) { res.textContent = '⚠ Сначала нажми на слово в тексте'; res.className = 'check-result check-error'; return; }
+            sel.style.color = hex;
+        }
+        function wordSetFont(fontName) {
+            if (!fontName) return;
+            const sel = wordGetSelected();
+            const res = document.getElementById('wordResult');
+            if (!sel) { res.textContent = '⚠ Сначала нажми на слово в тексте'; res.className = 'check-result check-error'; return; }
+            sel.style.fontFamily = fontName;
+        }
+        function wordResetFormat() {
+            const sel = wordGetSelected();
+            if (!sel) return;
+            sel.style.fontFamily = "'Times New Roman', serif";
+            sel.style.fontWeight = 'normal';
+            sel.style.fontStyle = 'normal';
+            sel.style.color = '#000000';
+        }
+        function checkWord() {
+            const box = document.getElementById('wordEditor');
+            const target = box.querySelector(`.word-item[data-i="${window.wordTargetIdx}"]`);
+            const req = window.wordReq;
+            const res = document.getElementById('wordResult');
+            let ok = true;
+            if (req.bold && target.style.fontWeight !== 'bold') ok = false;
+            if (req.italic && target.style.fontStyle !== 'italic') ok = false;
+            if (req.color && normColor(target.style.color) !== normColor(req.color)) ok = false;
+            if (req.font && normFont(target.style.fontFamily) !== normFont(req.font)) ok = false;
+            if (ok) completeLevel('word', res);
+            else { res.textContent = "❌ Не совпадает с заданием."; res.className = "check-result check-error"; }
         }
 
-        function initWordEvents(lvl) {}
-
-        function checkWord(lvl, reqFont, reqSize, reqWeight, reqColor) {
-            const font = document.getElementById("wordFont").value;
-            const size = document.getElementById("wordSize").value;
-            const weight = document.getElementById("wordWeight").value;
-            const colorEl = document.getElementById("wordColor");
-            const color = colorEl ? colorEl.value : "#000000";
-            const res = document.getElementById("wordResult");
-
-            let isCorrect = (font === reqFont && size == reqSize && weight === reqWeight);
-            if (lvl > 100) {
-                isCorrect = isCorrect && (color === reqColor);
-            }
-
-            if (isCorrect) {
-                completeLevel('word', res);
-            } else {
-                res.textContent = "❌ Ошибка. Проверь настройки.";
-                res.className = "check-result check-error";
-            }
-        }
-
-        // ================= УРОВНИ POWERPOINT =================
-        const pptThemes = [
-            { title: "Мой проект про космос", icon: "🚀" },
-            { title: "Домашние животные", icon: "🐱" },
-            { title: "Мои любимые фрукты", icon: "🍎" },
-            { title: "Моя школа", icon: "🏫" },
-            { title: "Времена года", icon: "🍂" }
+        // ================= POWERPOINT: прогрессия от простого к сложному =================
+        const PPT_THEMES = [
+            { id: 'office', name: 'Office', bg: '#ffffff', titleColor: '#333333', subColor: '#666666' },
+            { id: 'facet', name: 'Facet', bg: '#1F3A93', titleColor: '#ffffff', subColor: '#c9d9f5' },
+            { id: 'ion', name: 'Ion', bg: '#F5A623', titleColor: '#1a1a1a', subColor: '#4a3500' },
+            { id: 'retrospect', name: 'Retrospect', bg: '#2C3E50', titleColor: '#ecf0f1', subColor: '#95a5a6' },
+            { id: 'wisp', name: 'Wisp', bg: '#E8F5E9', titleColor: '#2E7D32', subColor: '#558B2F' },
+            { id: 'dark', name: 'Dark', bg: '#1a1a2e', titleColor: '#ffffff', subColor: '#ff2bd6' }
         ];
-        const pptLayouts = ["Классический", "Слева текст", "Справа текст"];
-        const pptColors = [{name: "Темный", val: "#1a1a2e"}, {name: "Синий", val: "#0b1b3d"}, {name: "Фиолетовый", val: "#2d0b3d"}];
+
+        const PPT_LAYOUTS = [
+            { id: 'title', name: 'Титульный', icon: '📄' },
+            { id: 'content', name: 'Заголовок и текст', icon: '📝' },
+            { id: 'title-only', name: 'Только заголовок', icon: '📰' },
+            { id: 'two-content', name: 'Два содержимого', icon: '📑' }
+        ];
+
+        const PPT_TRANSITIONS = [
+            { id: 'none', name: 'Нет', icon: '⬜' },
+            { id: 'fade', name: 'Выцветание', icon: '🌫️' },
+            { id: 'fly', name: 'Сдвиг', icon: '➡️' },
+            { id: 'zoom', name: 'Увеличение', icon: '🔍' }
+        ];
+
+        const PPT_ANIMATIONS = [
+            { id: 'none', name: 'Нет', icon: '⬜' },
+            { id: 'appear', name: 'Появление', icon: '✨' },
+            { id: 'fade', name: 'Выцветание', icon: '🌫️' },
+            { id: 'fly', name: 'Вылет', icon: '🛫' },
+            { id: 'zoom', name: 'Увеличение', icon: '🔍' },
+            { id: 'spin', name: 'Вращение', icon: '🔄' }
+        ];
+
+        const PPT_SLIDE_TEXTS = [
+            { title: 'Космос', subtitle: 'Планеты и звёзды' },
+            { title: 'Животные', subtitle: 'Наши любимцы' },
+            { title: 'Фрукты', subtitle: 'Витамины' },
+            { title: 'Школа', subtitle: 'Мой класс' },
+            { title: 'Природа', subtitle: 'Леса и реки' },
+            { title: 'Времена года', subtitle: 'Осень, зима…' }
+        ];
+
+        // Прогрессия: от простого к сложному
+        function buildPPTRequirement(lvl) {
+            const req = {
+                numSlides: 1,
+                needSubtitle: false,
+                needTheme: false,
+                themeId: null,
+                needLayout: false,
+                layoutId: null,
+                needTransition: false,
+                transitionId: null,
+                needAnimation: false,
+                animationId: null,
+                activeTab: 'home',
+                targets: []
+            };
+
+            // Определяем фазу по номеру уровня
+            let phase = 'title-only';
+            if (lvl <= 20) phase = 'title-only';        // 1-20: только заголовок
+            else if (lvl <= 35) phase = 'title-sub';    // 21-35: + подзаголовок
+            else if (lvl <= 55) phase = 'theme';        // 36-55: + тема
+            else if (lvl <= 75) phase = 'layout';       // 56-75: + макет
+            else if (lvl <= 95) phase = 'two-slides';   // 76-95: 2 слайда
+            else if (lvl <= 115) phase = 'transition';  // 96-115: + переход
+            else if (lvl <= 135) phase = 'animation';   // 116-135: + анимация
+            else if (lvl <= 160) phase = 'three-slides';// 136-160: 3 слайда
+            else if (lvl <= 180) phase = 'theme-trans'; // 161-180: 2 слайда + тема + переход
+            else phase = 'full';                        // 181-200: всё вместе
+
+            if (phase === 'title-only') {
+                req.numSlides = 1;
+                req.activeTab = 'home';
+            } else if (phase === 'title-sub') {
+                req.numSlides = 1;
+                req.needSubtitle = true;
+                req.activeTab = 'home';
+            } else if (phase === 'theme') {
+                req.numSlides = 1;
+                req.needSubtitle = true;
+                req.needTheme = true;
+                req.themeId = PPT_THEMES[(lvl * 3) % PPT_THEMES.length].id;
+                req.activeTab = 'design';
+            } else if (phase === 'layout') {
+                req.numSlides = 1;
+                req.needLayout = true;
+                req.layoutId = PPT_LAYOUTS[(lvl * 2) % PPT_LAYOUTS.length].id;
+                req.activeTab = 'home';
+            } else if (phase === 'two-slides') {
+                req.numSlides = 2;
+                req.needSubtitle = true;
+                req.activeTab = 'home';
+            } else if (phase === 'transition') {
+                req.numSlides = 2;
+                req.needSubtitle = true;
+                req.needTransition = true;
+                const nonNone = PPT_TRANSITIONS.filter(t => t.id !== 'none');
+                req.transitionId = nonNone[lvl % nonNone.length].id;
+                req.activeTab = 'transitions';
+            } else if (phase === 'animation') {
+                req.numSlides = 2;
+                req.needSubtitle = true;
+                req.needAnimation = true;
+                const nonNone = PPT_ANIMATIONS.filter(a => a.id !== 'none');
+                req.animationId = nonNone[lvl % nonNone.length].id;
+                req.activeTab = 'animations';
+            } else if (phase === 'three-slides') {
+                req.numSlides = 3;
+                req.needSubtitle = true;
+                req.activeTab = 'home';
+            } else if (phase === 'theme-trans') {
+                req.numSlides = 2;
+                req.needSubtitle = true;
+                req.needTheme = true;
+                req.needTransition = true;
+                req.themeId = PPT_THEMES[(lvl * 3) % PPT_THEMES.length].id;
+                const nonNone = PPT_TRANSITIONS.filter(t => t.id !== 'none');
+                req.transitionId = nonNone[lvl % nonNone.length].id;
+                req.activeTab = 'design';
+            } else {
+                req.numSlides = 3;
+                req.needSubtitle = true;
+                req.needTheme = true;
+                req.needLayout = true;
+                req.needTransition = true;
+                req.needAnimation = true;
+                req.themeId = PPT_THEMES[(lvl * 3) % PPT_THEMES.length].id;
+                req.layoutId = PPT_LAYOUTS[(lvl * 2) % PPT_LAYOUTS.length].id;
+                const nonNoneT = PPT_TRANSITIONS.filter(t => t.id !== 'none');
+                req.transitionId = nonNoneT[lvl % nonNoneT.length].id;
+                const nonNoneA = PPT_ANIMATIONS.filter(a => a.id !== 'none');
+                req.animationId = nonNoneA[lvl % nonNoneA.length].id;
+                req.activeTab = 'home';
+            }
+
+            // Тексты слайдов
+            const startIdx = (lvl - 1) % PPT_SLIDE_TEXTS.length;
+            for (let i = 0; i < req.numSlides; i++) {
+                const st = PPT_SLIDE_TEXTS[(startIdx + i) % PPT_SLIDE_TEXTS.length];
+                req.targets.push({
+                    title: st.title,
+                    subtitle: req.needSubtitle ? st.subtitle : null
+                });
+            }
+
+            return req;
+        }
+
+        function buildPPTTaskText(req, lvl) {
+            const lines = [];
+            lines.push(`Создай презентацию из ${req.numSlides} ${req.numSlides === 1 ? 'слайда' : 'слайдов'}.`);
+
+            req.targets.forEach((t, i) => {
+                let parts = [];
+                parts.push(`заголовок «${t.title}»`);
+                if (req.needSubtitle) parts.push(`подзаголовок «${t.subtitle}»`);
+                lines.push(`<b>Слайд ${i + 1}:</b> ${parts.join(', ')}`);
+            });
+
+            if (req.needTheme) {
+                const th = PPT_THEMES.find(x => x.id === req.themeId);
+                lines.push(`<b>Тема оформления:</b> «${th.name}» (вкладка «Дизайн»)`);
+            }
+            if (req.needLayout) {
+                const l = PPT_LAYOUTS.find(x => x.id === req.layoutId);
+                lines.push(`<b>Макет слайда:</b> «${l.name}» (вкладка «Главная» → Макет)`);
+            }
+            if (req.needTransition) {
+                const tr = PPT_TRANSITIONS.find(x => x.id === req.transitionId);
+                lines.push(`<b>Переход:</b> «${tr.name}» (вкладка «Переходы») — применить ко всем слайдам`);
+            }
+            if (req.needAnimation) {
+                const an = PPT_ANIMATIONS.find(x => x.id === req.animationId);
+                lines.push(`<b>Анимация заголовка:</b> «${an.name}» (вкладка «Анимация») — применить ко всем слайдам`);
+            }
+
+            return lines.join('<br>');
+        }
+
+        function createEmptySlide() {
+            return { title: '', subtitle: '', layout: 'title', transition: 'none', titleAnimation: 'none' };
+        }
 
         function getPPTLevel(lvl) {
-            const target = pptThemes[lvl % pptThemes.length];
-            let options = [...pptThemes];
-            const shift = lvl % options.length;
-            options = options.slice(shift).concat(options.slice(0, shift));
+            const req = buildPPTRequirement(lvl);
+            window.pptState = {
+                slides: [createEmptySlide()],
+                theme: 'office',
+                activeIdx: 0,
+                activeTab: req.activeTab,
+                req
+            };
 
-            let extraHtml = "";
-            if (lvl > 50) {
-                extraHtml += `
-                    <label style="font-size:0.8rem; margin-top:4px; display:block; text-align:left; color:var(--text);">Макет:</label>
-                    <select class="sim-select" id="pptLayout" onchange="updatePPTPreview()">
-                        ${pptLayouts.map(l => `<option value="${l}">${l}</option>`).join('')}
-                    </select>
-                `;
-            }
-            if (lvl > 100) {
-                extraHtml += `
-                    <label style="font-size:0.8rem; margin-top:4px; display:block; text-align:left; color:var(--text);">Фон:</label>
-                    <select class="sim-select" id="pptColor" onchange="updatePPTPreview()">
-                        ${pptColors.map(c => `<option value="${c.val}">${c.name}</option>`).join('')}
-                    </select>
-                `;
-            }
+            const tabNames = [
+                { id: 'file', label: 'Файл' },
+                { id: 'home', label: 'Главная' },
+                { id: 'insert', label: 'Вставка' },
+                { id: 'design', label: 'Дизайн' },
+                { id: 'transitions', label: 'Переходы' },
+                { id: 'animations', label: 'Анимация' },
+                { id: 'slideshow', label: 'Показ слайдов' }
+            ];
 
             return `
-                <div class="theory-text">Теория: Презентация состоит из слайдов. На слайде есть заголовок, картинка, а иногда макет и фон.</div>
+                <div class="theory-text">Теория: PowerPoint — редактор презентаций. Вверху — вкладки ленты (Главная, Дизайн, Переходы, Анимация). Слева — миниатюры слайдов. В центре — слайд с пунктирными заполнителями.</div>
+
                 <div class="task-box">
                     <h3>Задание:</h3>
-                    <p style="margin-bottom:6px; font-size:0.85rem;">Собери слайд на тему: <b>"${target.title}"</b></p>
-                    
-                    <div class="ppt-slide" id="pptSlide">
-                        <h4 id="pptTitle">Заголовок</h4>
-                        <div id="pptImg" style="font-size: 40px;"></div>
-                    </div>
-
-                    <label style="font-size:0.8rem; margin-top:4px; display:block; text-align:left; color:var(--text);">Заголовок:</label>
-                    <select class="sim-select" id="pptTitleSelect" onchange="updatePPTPreview()">
-                        <option value="">-- Выбери --</option>
-                        ${options.map(o => `<option value="${o.title}">${o.title}</option>`).join('')}
-                    </select>
-
-                    <label style="font-size:0.8rem; margin-top:4px; display:block; text-align:left; color:var(--text);">Картинка:</label>
-                    <select class="sim-select" id="pptImgSelect" onchange="updatePPTPreview()">
-                        <option value="">-- Выбери --</option>
-                        ${options.map(o => `<option value="${o.icon}">${o.icon} (${o.title})</option>`).join('')}
-                    </select>
-                    ${extraHtml}
-                    <button class="main-btn" onclick="checkPPT(${lvl}, '${target.title}', '${target.icon}')">Проверить</button>
-                    <div class="check-result" id="pptResult"></div>
+                    <p style="margin-bottom:8px; font-size:0.82rem; line-height:1.6;">
+                        ${buildPPTTaskText(req, lvl)}
+                    </p>
                 </div>
+
+                <div class="ppt-window">
+                    <div class="ppt-title-bar">
+                        <span>Презентация1 — PowerPoint</span>
+                        <span class="ppt-win-controls">— □ ✕</span>
+                    </div>
+                    <div class="ppt-tabs" id="pptTabs">
+                        ${tabNames.map(t => `<div class="ppt-tab ${t.id === req.activeTab ? 'active' : ''}" data-tab="${t.id}" onclick="pptSetTab('${t.id}')">${t.label}</div>`).join('')}
+                    </div>
+                    <div class="ppt-ribbon" id="pptRibbon"></div>
+                    <div class="ppt-workarea">
+                        <div class="ppt-thumbs" id="pptThumbs"></div>
+                        <div class="ppt-canvas-area">
+                            <div class="ppt-slide-wrap" id="pptSlideWrap"></div>
+                        </div>
+                    </div>
+                    <div class="ppt-status-bar">
+                        <span>Слайд <b id="pptCurNum">1</b> из <b id="pptTotalNum">1</b></span>
+                        <span>Тема: <b id="pptThemeName">Office</b></span>
+                    </div>
+                </div>
+
+                <button class="main-btn" onclick="checkPPT()">Проверить</button>
+                <div class="check-result" id="pptResult"></div>
             `;
         }
 
-        function updatePPTPreview() {
-            const titleSel = document.getElementById("pptTitleSelect");
-            const imgSel = document.getElementById("pptImgSelect");
-            const slide = document.getElementById("pptSlide");
-            
-            document.getElementById("pptTitle").innerText = titleSel.value || "Заголовок";
-            document.getElementById("pptImg").innerText = imgSel.value || "";
-            
-            const layoutEl = document.getElementById("pptLayout");
-            if (layoutEl) {
-                if (layoutEl.value === "Слева текст") slide.style.alignItems = "flex-start";
-                else if (layoutEl.value === "Справа текст") slide.style.alignItems = "flex-end";
-                else slide.style.alignItems = "center";
+        function initPPT(lvl) {
+            renderPPTRibbon();
+            renderPPTThumbs();
+            renderPPTSlide();
+        }
+
+        function getThemeById(id) { return PPT_THEMES.find(t => t.id === id) || PPT_THEMES[0]; }
+
+        function renderPPTRibbon() {
+            const s = window.pptState;
+            if (!s) return;
+            const ribbon = document.getElementById('pptRibbon');
+            if (!ribbon) return;
+
+            const tab = s.activeTab;
+            let html = '';
+
+            if (tab === 'home') {
+                html += `<div class="ppt-ribbon-group">
+                    <div class="ppt-ribbon-items">
+                        ${PPT_LAYOUTS.map(l => {
+                            const active = s.slides[s.activeIdx].layout === l.id;
+                            return `<button class="ppt-ribbon-btn ${active ? 'active' : ''}" onclick="pptSetLayout('${l.id}')" title="${l.name}">
+                                <span class="ppt-ribbon-btn-icon">${l.icon}</span>
+                                <span class="ppt-ribbon-btn-label">${l.name}</span>
+                            </button>`;
+                        }).join('')}
+                    </div>
+                    <div class="ppt-ribbon-group-label">Макет</div>
+                </div>`;
+                html += `<div class="ppt-ribbon-group">
+                    <div class="ppt-ribbon-items">
+                        <button class="ppt-ribbon-btn"><span class="ppt-ribbon-btn-icon" style="font-weight:bold;">A</span><span class="ppt-ribbon-btn-label">Шрифт</span></button>
+                        <button class="ppt-ribbon-btn"><span class="ppt-ribbon-btn-icon" style="font-weight:bold;">Ж</span><span class="ppt-ribbon-btn-label">Жирный</span></button>
+                        <button class="ppt-ribbon-btn"><span class="ppt-ribbon-btn-icon" style="font-style:italic;">К</span><span class="ppt-ribbon-btn-label">Курсив</span></button>
+                    </div>
+                    <div class="ppt-ribbon-group-label">Шрифт</div>
+                </div>`;
+            } else if (tab === 'design') {
+                html += `<div class="ppt-ribbon-group">
+                    <div class="ppt-ribbon-items">
+                        ${PPT_THEMES.map(th => {
+                            const active = s.theme === th.id;
+                            return `<button class="ppt-theme-btn ${active ? 'active' : ''}" onclick="pptSetTheme('${th.id}')" title="${th.name}">
+                                <div class="ppt-theme-preview" style="background:${th.bg};">
+                                    <div class="ppt-theme-preview-name" style="color:${th.titleColor};">Aa</div>
+                                </div>
+                            </button>`;
+                        }).join('')}
+                    </div>
+                    <div class="ppt-ribbon-group-label">Темы оформления</div>
+                </div>`;
+            } else if (tab === 'transitions') {
+                html += `<div class="ppt-ribbon-group">
+                    <div class="ppt-ribbon-items">
+                        ${PPT_TRANSITIONS.map(tr => {
+                            const active = s.slides[s.activeIdx].transition === tr.id;
+                            return `<button class="ppt-ribbon-btn ${active ? 'active' : ''}" onclick="pptSetTransition('${tr.id}')" title="${tr.name}">
+                                <span class="ppt-ribbon-btn-icon">${tr.icon}</span>
+                                <span class="ppt-ribbon-btn-label">${tr.name}</span>
+                            </button>`;
+                        }).join('')}
+                    </div>
+                    <div class="ppt-ribbon-group-label">Переход (ко всем слайдам)</div>
+                </div>`;
+            } else if (tab === 'animations') {
+                html += `<div class="ppt-ribbon-group">
+                    <div class="ppt-ribbon-items">
+                        ${PPT_ANIMATIONS.map(an => {
+                            const active = s.slides[s.activeIdx].titleAnimation === an.id;
+                            return `<button class="ppt-ribbon-btn ${active ? 'active' : ''}" onclick="pptSetAnimation('${an.id}')" title="${an.name}">
+                                <span class="ppt-ribbon-btn-icon">${an.icon}</span>
+                                <span class="ppt-ribbon-btn-label">${an.name}</span>
+                            </button>`;
+                        }).join('')}
+                    </div>
+                    <div class="ppt-ribbon-group-label">Анимация заголовка (ко всем слайдам)</div>
+                </div>`;
+            } else if (tab === 'insert') {
+                html += `<div class="ppt-ribbon-group">
+                    <div class="ppt-ribbon-items">
+                        <button class="ppt-ribbon-btn"><span class="ppt-ribbon-btn-icon">📋</span><span class="ppt-ribbon-btn-label">Вставить</span></button>
+                        <button class="ppt-ribbon-btn"><span class="ppt-ribbon-btn-icon">🖼️</span><span class="ppt-ribbon-btn-label">Картинка</span></button>
+                        <button class="ppt-ribbon-btn"><span class="ppt-ribbon-btn-icon">📊</span><span class="ppt-ribbon-btn-label">Таблица</span></button>
+                    </div>
+                    <div class="ppt-ribbon-group-label">Вставка</div>
+                </div>`;
+            } else if (tab === 'file') {
+                html += `<div class="ppt-ribbon-group">
+                    <div class="ppt-ribbon-items">
+                        <button class="ppt-ribbon-btn"><span class="ppt-ribbon-btn-icon">📄</span><span class="ppt-ribbon-btn-label">Создать</span></button>
+                        <button class="ppt-ribbon-btn"><span class="ppt-ribbon-btn-icon">💾</span><span class="ppt-ribbon-btn-label">Сохранить</span></button>
+                        <button class="ppt-ribbon-btn"><span class="ppt-ribbon-btn-icon">🖨️</span><span class="ppt-ribbon-btn-label">Печать</span></button>
+                    </div>
+                    <div class="ppt-ribbon-group-label">Файл</div>
+                </div>`;
+            } else if (tab === 'slideshow') {
+                html += `<div class="ppt-ribbon-group">
+                    <div class="ppt-ribbon-items">
+                        <button class="ppt-ribbon-btn"><span class="ppt-ribbon-btn-icon">▶️</span><span class="ppt-ribbon-btn-label">С начала</span></button>
+                        <button class="ppt-ribbon-btn"><span class="ppt-ribbon-btn-icon">⏭️</span><span class="ppt-ribbon-btn-label">С текущего</span></button>
+                    </div>
+                    <div class="ppt-ribbon-group-label">Показ слайдов</div>
+                </div>`;
             }
-            
-            const colorEl = document.getElementById("pptColor");
-            if (colorEl) {
-                slide.style.background = colorEl.value;
+
+            ribbon.innerHTML = html;
+        }
+
+        function renderPPTThumbs() {
+            const s = window.pptState;
+            if (!s) return;
+            const box = document.getElementById('pptThumbs');
+            if (!box) return;
+            const theme = getThemeById(s.theme);
+
+            let html = `<button class="ppt-add-slide-btn" onclick="pptAddSlide()">+ Создать слайд</button>`;
+
+            html += s.slides.map((sl, i) => {
+                const isActive = i === s.activeIdx;
+                return `<div class="ppt-thumb-mini ${isActive ? 'active' : ''}" onclick="pptSelectSlide(${i})" style="background:${theme.bg};">
+                    <span class="ppt-thumb-num">${i + 1}</span>
+                    ${s.slides.length > 1 ? `<button class="ppt-thumb-delete" onclick="event.stopPropagation(); pptDeleteSlide(${i})" title="Удалить">✕</button>` : ''}
+                    <div class="ppt-thumb-title" style="color:${theme.titleColor};">${esc(sl.title) || 'Заголовок'}</div>
+                    ${s.req.needSubtitle ? `<div class="ppt-thumb-sub" style="color:${theme.subColor};">${esc(sl.subtitle) || 'Подзаголовок'}</div>` : ''}
+                </div>`;
+            }).join('');
+
+            box.innerHTML = html;
+
+            const totalEl = document.getElementById('pptTotalNum');
+            if (totalEl) totalEl.textContent = s.slides.length;
+            const curEl = document.getElementById('pptCurNum');
+            if (curEl) curEl.textContent = s.activeIdx + 1;
+        }
+
+        function renderPPTSlide() {
+            const s = window.pptState;
+            if (!s) return;
+            const wrap = document.getElementById('pptSlideWrap');
+            if (!wrap) return;
+            const theme = getThemeById(s.theme);
+            const sl = s.slides[s.activeIdx];
+
+            wrap.style.background = theme.bg;
+
+            const titleHasText = sl.title.trim().length > 0;
+            const subHasText = sl.subtitle.trim().length > 0;
+
+            wrap.innerHTML = `
+                <input type="text"
+                       class="ppt-slide-title-input ${titleHasText ? 'has-text' : ''}"
+                       placeholder="Заголовок слайда"
+                       value="${esc(sl.title)}"
+                       style="color:${theme.titleColor};"
+                       oninput="pptUpdateField('title', this)">
+                ${s.req.needSubtitle ? `
+                    <input type="text"
+                           class="ppt-slide-subtitle-input ${subHasText ? 'has-text' : ''}"
+                           placeholder="Подзаголовок слайда"
+                           value="${esc(sl.subtitle)}"
+                           style="color:${theme.subColor};"
+                           oninput="pptUpdateField('subtitle', this)">
+                ` : ''}
+            `;
+
+            const themeEl = document.getElementById('pptThemeName');
+            if (themeEl) themeEl.textContent = theme.name;
+        }
+
+        function pptSetTab(tab) {
+            const s = window.pptState;
+            if (!s) return;
+            s.activeTab = tab;
+            document.querySelectorAll('.ppt-tab').forEach(el => {
+                el.classList.toggle('active', el.dataset.tab === tab);
+            });
+            renderPPTRibbon();
+        }
+
+        function pptSelectSlide(i) {
+            const s = window.pptState;
+            if (!s) return;
+            s.activeIdx = i;
+            renderPPTThumbs();
+            renderPPTSlide();
+
+            // Показать переход
+            const wrap = document.getElementById('pptSlideWrap');
+            const tr = s.slides[i].transition;
+            if (wrap && tr && tr !== 'none') {
+                wrap.classList.remove('transition-fade', 'transition-fly', 'transition-zoom');
+                void wrap.offsetWidth;
+                if (tr === 'fade') wrap.classList.add('transition-fade');
+                if (tr === 'fly') wrap.classList.add('transition-fly');
+                if (tr === 'zoom') wrap.classList.add('transition-zoom');
             }
         }
 
-        function initPPT(lvl) {}
+        function pptAddSlide() {
+            const s = window.pptState;
+            if (!s) return;
+            if (s.slides.length >= 5) return;
+            s.slides.push(createEmptySlide());
+            s.activeIdx = s.slides.length - 1;
+            renderPPTThumbs();
+            renderPPTSlide();
+        }
 
-        function checkPPT(lvl, reqTitle, reqIcon) {
-            const title = document.getElementById("pptTitleSelect").value;
-            const img = document.getElementById("pptImgSelect").value;
-            const res = document.getElementById("pptResult");
+        function pptDeleteSlide(i) {
+            const s = window.pptState;
+            if (!s || s.slides.length <= 1) return;
+            s.slides.splice(i, 1);
+            if (s.activeIdx >= s.slides.length) s.activeIdx = s.slides.length - 1;
+            renderPPTThumbs();
+            renderPPTSlide();
+        }
 
-            let isCorrect = (title === reqTitle && img === reqIcon);
-            
-            if (lvl > 50) {
-                const layout = document.getElementById("pptLayout").value;
-                if (!layout) isCorrect = false; 
+        function pptUpdateField(field, inputEl) {
+            const s = window.pptState;
+            if (!s) return;
+            s.slides[s.activeIdx][field] = inputEl.value;
+            if (inputEl.value.trim().length > 0) inputEl.classList.add('has-text');
+            else inputEl.classList.remove('has-text');
+            renderPPTThumbs();
+        }
+
+        function pptSetTheme(id) {
+            const s = window.pptState;
+            if (!s) return;
+            s.theme = id;
+            renderPPTRibbon();
+            renderPPTThumbs();
+            renderPPTSlide();
+        }
+
+        function pptSetLayout(id) {
+            const s = window.pptState;
+            if (!s) return;
+            s.slides[s.activeIdx].layout = id;
+            renderPPTRibbon();
+            renderPPTThumbs();
+        }
+
+        function pptSetTransition(id) {
+            const s = window.pptState;
+            if (!s) return;
+            s.slides.forEach(sl => sl.transition = id);
+            renderPPTRibbon();
+
+            // Демонстрация перехода
+            const wrap = document.getElementById('pptSlideWrap');
+            if (wrap && id !== 'none') {
+                wrap.classList.remove('transition-fade', 'transition-fly', 'transition-zoom');
+                void wrap.offsetWidth;
+                if (id === 'fade') wrap.classList.add('transition-fade');
+                if (id === 'fly') wrap.classList.add('transition-fly');
+                if (id === 'zoom') wrap.classList.add('transition-zoom');
             }
+        }
 
-            if (isCorrect) {
-                completeLevel('powerpoint', res);
-            } else {
-                res.textContent = "❌ Ошибка. Элементы не соответствуют теме.";
+        function pptSetAnimation(id) {
+            const s = window.pptState;
+            if (!s) return;
+            s.slides.forEach(sl => sl.titleAnimation = id);
+            renderPPTRibbon();
+
+            // Демонстрация анимации на заголовке
+            const titleEl = document.querySelector('.ppt-slide-title-input');
+            if (titleEl && id !== 'none') {
+                titleEl.classList.remove('ppt-anim-appear', 'ppt-anim-fade', 'ppt-anim-fly', 'ppt-anim-zoom', 'ppt-anim-spin');
+                void titleEl.offsetWidth;
+                if (id === 'appear') titleEl.classList.add('ppt-anim-appear');
+                if (id === 'fade') titleEl.classList.add('ppt-anim-fade');
+                if (id === 'fly') titleEl.classList.add('ppt-anim-fly');
+                if (id === 'zoom') titleEl.classList.add('ppt-anim-zoom');
+                if (id === 'spin') titleEl.classList.add('ppt-anim-spin');
+            }
+        }
+
+        function checkPPT() {
+            const s = window.pptState;
+            const req = s.req;
+            const res = document.getElementById('pptResult');
+
+            if (s.slides.length !== req.numSlides) {
+                res.textContent = `❌ Нужно ${req.numSlides} ${req.numSlides === 1 ? 'слайд' : req.numSlides < 5 ? 'слайда' : 'слайдов'}, а у тебя ${s.slides.length}.`;
                 res.className = "check-result check-error";
+                return;
             }
+
+            for (let i = 0; i < req.numSlides; i++) {
+                const sl = s.slides[i];
+                const t = req.targets[i];
+                if (sl.title.trim().toLowerCase() !== t.title.toLowerCase()) {
+                    res.textContent = `❌ Слайд ${i + 1}: неверный заголовок. Нужно: «${t.title}».`;
+                    res.className = "check-result check-error";
+                    return;
+                }
+                if (req.needSubtitle && sl.subtitle.trim().toLowerCase() !== t.subtitle.toLowerCase()) {
+                    res.textContent = `❌ Слайд ${i + 1}: неверный подзаголовок. Нужно: «${t.subtitle}».`;
+                    res.className = "check-result check-error";
+                    return;
+                }
+            }
+
+            if (req.needTheme && s.theme !== req.themeId) {
+                const th = PPT_THEMES.find(x => x.id === req.themeId);
+                res.textContent = `❌ Неверная тема оформления. Нужно: «${th.name}».`;
+                res.className = "check-result check-error";
+                return;
+            }
+
+            if (req.needLayout && s.slides[s.activeIdx].layout !== req.layoutId) {
+                const l = PPT_LAYOUTS.find(x => x.id === req.layoutId);
+                res.textContent = `❌ Неверный макет. Нужно: «${l.name}».`;
+                res.className = "check-result check-error";
+                return;
+            }
+
+            if (req.needTransition) {
+                for (let i = 0; i < s.slides.length; i++) {
+                    if (s.slides[i].transition !== req.transitionId) {
+                        const tr = PPT_TRANSITIONS.find(x => x.id === req.transitionId);
+                        res.textContent = `❌ Слайд ${i + 1}: неверный переход. Нужно: «${tr.name}».`;
+                        res.className = "check-result check-error";
+                        return;
+                    }
+                }
+            }
+
+            if (req.needAnimation) {
+                for (let i = 0; i < s.slides.length; i++) {
+                    if (s.slides[i].titleAnimation !== req.animationId) {
+                        const an = PPT_ANIMATIONS.find(x => x.id === req.animationId);
+                        res.textContent = `❌ Слайд ${i + 1}: неверная анимация заголовка. Нужно: «${an.name}».`;
+                        res.className = "check-result check-error";
+                        return;
+                    }
+                }
+            }
+
+            completeLevel('powerpoint', res);
         }
 
-        // ================= УРОВНИ EXCEL =================
+        // ================= EXCEL (без изменений) =================
         function getExcelLevel(lvl) {
+            let type = 'sum';
+            if (lvl > 50) type = 'mul';
+            if (lvl > 100) type = 'sub';
+            if (lvl > 150) type = 'avg';
+
             const a = Math.floor(Math.random() * 20) + 1;
             const b = Math.floor(Math.random() * 20) + 1;
-            
-            let formula = "=B1+B2";
-            let taskDesc = "посчитать сумму B1 и B2";
-            
-            if (lvl > 50) {
-                formula = "=B1*B2";
-                taskDesc = "умножить B1 на B2";
-            }
-            if (lvl > 100) {
-                formula = "=B1-B2";
-                taskDesc = "вычесть из B1 число B2";
-            }
+            const c = Math.floor(Math.random() * 20) + 1;
 
-            if (lvl > 150) {
-                return `
-                    <div class="theory-text">Теория: Функция =СРЗНАЧ() вычисляет среднее арифметическое.</div>
-                    <div class="task-box">
-                        <h3>Задание:</h3>
-                        <p style="margin-bottom:6px; font-size:0.85rem;">Напиши формулу для среднего значения трех ячеек.</p>
-                        
-                        <table class="excel-table">
-                            <tr><th></th><th>A</th><th>B</th></tr>
-                            <tr><td>1</td><td>Товар 1</td><td>${a}</td></tr>
-                            <tr><td>2</td><td>Товар 2</td><td>${b}</td></tr>
-                            <tr><td>3</td><td>Товар 3</td><td>${a+b}</td></tr>
-                            <tr><td>4</td><td>Ср.знач:</td><td><input type="text" id="excelCell" placeholder="=?" autocomplete="off"></td></tr>
-                        </table>
+            window.excelType = type;
+            window.excelTokens = [];
 
-                        <button class="main-btn" onclick="checkExcelHard(${lvl})">Проверить</button>
-                        <div class="check-result" id="excelResult"></div>
-                    </div>
-                `;
-            }
-
-            return `
-                <div class="theory-text">Теория: Формулы в Excel начинаются со знака = (равно).</div>
-                <div class="task-box">
-                    <h3>Задание:</h3>
-                    <p style="margin-bottom:6px; font-size:0.85rem;">В ячейке B3 напиши формулу, чтобы ${taskDesc}.</p>
-                    
+            let tableHtml, taskText, cellBtns, opBtns;
+            if (type === 'avg') {
+                taskText = "Собери формулу среднего значения трёх ячеек B1, B2 и B3 (функция СРЗНАЧ).";
+                tableHtml = `
                     <table class="excel-table">
                         <tr><th></th><th>A</th><th>B</th></tr>
-                        <tr><td>1</td><td>Товар 1</td><td>${a}</td></tr>
-                        <tr><td>2</td><td>Товар 2</td><td>${b}</td></tr>
-                        <tr><td>3</td><td>Итого:</td><td><input type="text" id="excelCell" placeholder="=?" autocomplete="off"></td></tr>
+                        <tr><td>1</td><td>Товар 1</td><td class="num">${a}</td></tr>
+                        <tr><td>2</td><td>Товар 2</td><td class="num">${b}</td></tr>
+                        <tr><td>3</td><td>Товар 3</td><td class="num">${c}</td></tr>
+                        <tr><td>4</td><td>Среднее:</td><td class="num">?</td></tr>
                     </table>
+                `;
+                cellBtns = ['B1', 'B2', 'B3'];
+                opBtns = ['+', '-', '*', '/', ':', ';', 'СРЗНАЧ(', ')'];
+            } else {
+                if (type === 'sum') taskText = "Собери формулу суммы чисел из ячеек B1 и B2.";
+                if (type === 'mul') taskText = "Собери формулу произведения чисел из ячеек B1 и B2.";
+                if (type === 'sub') taskText = "Собери формулу: из числа в B1 вычесть число в B2.";
+                tableHtml = `
+                    <table class="excel-table">
+                        <tr><th></th><th>A</th><th>B</th></tr>
+                        <tr><td>1</td><td>Товар 1</td><td class="num">${a}</td></tr>
+                        <tr><td>2</td><td>Товар 2</td><td class="num">${b}</td></tr>
+                        <tr><td>3</td><td>Итого:</td><td class="num">?</td></tr>
+                    </table>
+                `;
+                cellBtns = ['B1', 'B2'];
+                opBtns = ['+', '-', '*', '/'];
+            }
 
-                    <button class="main-btn" onclick="checkExcel(${lvl}, '${formula}')">Проверить</button>
+            const cellsHtml = cellBtns.map(c => `<button class="tool-btn" onclick="addExcelToken('${c}')">${c}</button>`).join('');
+            const opsHtml = opBtns.map(o => `<button class="tool-btn" onclick="addExcelToken('${o}')">${o}</button>`).join('');
+
+            return `
+                <div class="theory-text">Теория: формула в Excel начинается со знака «=». Собери её, нажимая кнопки с ячейками и знаками операций.</div>
+                <div class="task-box">
+                    <h3>Задание:</h3>
+                    <p style="margin-bottom:8px; font-size:0.85rem;">${taskText}</p>
+                    ${tableHtml}
+                    <div class="formula-bar" id="formulaBar">=</div>
+                    <div class="formula-buttons">
+                        ${cellsHtml}
+                        ${opsHtml}
+                        <button class="tool-btn" onclick="excelBackspace()">⌫</button>
+                        <button class="tool-btn" onclick="excelClear()">C</button>
+                    </div>
+                    <button class="main-btn" onclick="checkExcel()">Проверить</button>
                     <div class="check-result" id="excelResult"></div>
                 </div>
             `;
         }
 
         function initExcel(lvl) {}
-
-        function checkExcel(lvl, expectedFormula) {
-            const val = document.getElementById("excelCell").value.trim().replace(/\s/g, '').toUpperCase();
-            const res = document.getElementById("excelResult");
-            
-            let altFormula = "";
-            if (expectedFormula === "=B1+B2") altFormula = "=B2+B1";
-            if (expectedFormula === "=B1*B2") altFormula = "=B2*B1";
-
-            if (val === expectedFormula || val === altFormula) {
-                completeLevel('excel', res);
-            } else {
-                res.textContent = "❌ Ошибка. Формула неверна.";
-                res.className = "check-result check-error";
+        function renderFormula() {
+            const bar = document.getElementById('formulaBar');
+            if (bar) bar.textContent = '=' + (window.excelTokens || []).join('');
+        }
+        function addExcelToken(t) {
+            if (!window.excelTokens) window.excelTokens = [];
+            window.excelTokens.push(t);
+            renderFormula();
+        }
+        function excelBackspace() { if (!window.excelTokens) return; window.excelTokens.pop(); renderFormula(); }
+        function excelClear() { window.excelTokens = []; renderFormula(); }
+        function checkExcel() {
+            const res = document.getElementById('excelResult');
+            const f = ('=' + (window.excelTokens || []).join('')).toUpperCase().replace(/\s/g, '');
+            const type = window.excelType;
+            let ok = false;
+            if (type === 'sum') ok = (f === '=B1+B2' || f === '=B2+B1');
+            if (type === 'mul') ok = (f === '=B1*B2' || f === '=B2*B1');
+            if (type === 'sub') ok = (f === '=B1-B2');
+            if (type === 'avg') {
+                const m = f.match(/^=СРЗНАЧ\((.*)\)$/);
+                if (m) {
+                    const inside = m[1];
+                    const cells = inside.split(/[:;]/).filter(Boolean);
+                    const validCells = ['B1', 'B2', 'B3'];
+                    ok = cells.length >= 2 && cells.length <= 3 &&
+                         validCells.every(c => cells.includes(c)) &&
+                         cells.every(c => validCells.includes(c));
+                }
             }
+            if (ok) completeLevel('excel', res);
+            else { res.textContent = "❌ Формула неверна."; res.className = "check-result check-error"; }
         }
 
-        function checkExcelHard(lvl) {
-            const val = document.getElementById("excelCell").value.trim().replace(/\s/g, '').toUpperCase();
-            const res = document.getElementById("excelResult");
-            
-            if (val === "=СРЗНАЧ(B1:B3)") {
-                completeLevel('excel', res);
-            } else {
-                res.textContent = "❌ Ошибка. Нужна функция =СРЗНАЧ(B1:B3).";
-                res.className = "check-result check-error";
+        // ================= PAINT (без изменений) =================
+        const paintPictures = [
+            {
+                name: 'Домик',
+                regions: [
+                    { type: 'polygon', points: '50,140 150,30 250,140', answer: '#ff0000' },
+                    { type: 'rect', x: 70, y: 140, width: 160, height: 140, answer: '#ffaa00' },
+                    { type: 'rect', x: 130, y: 200, width: 40, height: 80, answer: '#0066ff' },
+                    { type: 'rect', x: 85, y: 160, width: 40, height: 40, answer: '#00f0ff' }
+                ]
+            },
+            {
+                name: 'Машинка',
+                regions: [
+                    { type: 'rect', x: 40, y: 170, width: 220, height: 70, answer: '#ff0000' },
+                    { type: 'rect', x: 100, y: 120, width: 120, height: 50, answer: '#0066ff' },
+                    { type: 'circle', cx: 100, cy: 250, r: 30, answer: '#111111' },
+                    { type: 'circle', cx: 200, cy: 250, r: 30, answer: '#111111' }
+                ]
+            },
+            {
+                name: 'Солнце',
+                regions: [
+                    { type: 'circle', cx: 150, cy: 130, r: 60, answer: '#ffdd00' },
+                    { type: 'rect', x: 0, y: 230, width: 300, height: 70, answer: '#00aa00' },
+                    { type: 'circle', cx: 70, cy: 70, r: 35, answer: '#ffffff' },
+                    { type: 'circle', cx: 230, cy: 80, r: 25, answer: '#ffffff' }
+                ]
+            },
+            {
+                name: 'Цветок',
+                regions: [
+                    { type: 'circle', cx: 150, cy: 150, r: 40, answer: '#ff2bd6' },
+                    { type: 'circle', cx: 150, cy: 150, r: 15, answer: '#ffdd00' },
+                    { type: 'rect', x: 145, y: 190, width: 10, height: 90, answer: '#00aa00' },
+                    { type: 'rect', x: 0, y: 270, width: 300, height: 30, answer: '#8b4513' }
+                ]
             }
-        }
-
-        // ================= УРОВНИ PAINT =================
-        const simplePatterns5 = [
-            ["11111", "00100", "00100", "00100", "00100"], // Буква Т
-            ["00100", "00100", "11111", "00100", "00100"], // Крестик
-            ["01110", "10001", "10001", "10001", "01110"], // Круг
-            ["00100", "01110", "11111", "00100", "00100"], // Стрелка
-            ["01010", "11111", "11111", "01110", "00100"]  // Сердечко
         ];
-        
-        const complexPatterns7 = [
-            ["0011100", "0111110", "1111111", "1111111", "0111110", "0011100", "0001000"], // Ромб
-            ["0100010", "1110111", "1111111", "0111110", "0011100", "0001000", "0000000"], // Звезда
-            ["1111111", "1000001", "1000001", "1000001", "1000001", "1000001", "1111111"], // Рамка
-            ["0011100", "0111110", "1101011", "1000001", "1101011", "0111110", "0011100"]  // Смайлик
-        ];
+        const allPaintColors = ['#ff0000', '#ffaa00', '#0066ff', '#00f0ff', '#ffdd00', '#00aa00', '#ff2bd6', '#8b4513', '#111111', '#ffffff', '#8800ff', '#ff8800', '#00ffaa'];
 
         function getPaintLevel(lvl) {
-            let patternStr, gridSize;
-            
-            if (lvl <= 100) {
-                gridSize = 5;
-                patternStr = simplePatterns5[(lvl - 1) % simplePatterns5.length];
-            } else {
-                gridSize = 7;
-                patternStr = complexPatterns7[(lvl - 1) % complexPatterns7.length];
-            }
+            const pic = paintPictures[(lvl - 1) % paintPictures.length];
+            const answers = pic.regions.map(r => r.answer);
+            const uniqueAnswers = [...new Set(answers)];
+            const distractors = allPaintColors.filter(c => !uniqueAnswers.includes(c));
+            const numDistr = lvl > 50 ? 2 : 1;
+            const palette = shuffle([...uniqueAnswers, ...shuffle(distractors).slice(0, numDistr)]);
+            window.paintState = { pic, pickedColor: null, solved: 0, total: pic.regions.length, palette };
 
-            let gridHtml = "";
-            for (let i = 0; i < gridSize * gridSize; i++) {
-                gridHtml += `<div class="paint-cell" onclick="this.classList.toggle('active')"></div>`;
-            }
-
-            const correctPattern = [];
-            let totalToPaint = 0;
-            patternStr.forEach(row => {
-                for (let char of row) {
-                    const val = parseInt(char);
-                    correctPattern.push(val);
-                    if (val === 1) totalToPaint++;
-                }
+            let svgContent = '';
+            pic.regions.forEach((r, i) => {
+                const id = 'region-' + i;
+                if (r.type === 'rect') svgContent += `<rect id="${id}" x="${r.x}" y="${r.y}" width="${r.width}" height="${r.height}" data-answer="${r.answer}" class="paint-region" fill="transparent"/>`;
+                else if (r.type === 'circle') svgContent += `<circle id="${id}" cx="${r.cx}" cy="${r.cy}" r="${r.r}" data-answer="${r.answer}" class="paint-region" fill="transparent"/>`;
+                else if (r.type === 'polygon') svgContent += `<polygon id="${id}" points="${r.points}" data-answer="${r.answer}" class="paint-region" fill="transparent"/>`;
             });
 
-            let hintHtml = `<div class="hint-grid" style="grid-template-columns: repeat(${gridSize}, 24px);">`;
-            patternStr.forEach(row => {
-                for (let char of row) {
-                    if (char === '1') hintHtml += `<div class="hint-cell-white" style="width:20px; height:20px;"></div>`;
-                    else hintHtml += `<div class="hint-cell-grey" style="width:20px; height:20px;"></div>`;
-                }
-            });
-            hintHtml += `</div>`;
-
-            window.currentPaintPattern = correctPattern;
-            window.currentPaintSize = gridSize;
+            const paletteHtml = palette.map(c => `<button class="paint-color-btn" data-color="${c}" style="background:${c};" onclick="paintPickColor('${c}')"></button>`).join('');
 
             return `
-                <div class="theory-text">Теория: В Paint можно закрашивать пиксели. Твоя задача — повторить фигуру по образцу.</div>
+                <div class="theory-text">Теория: в Paint можно заливать замкнутые области цветом. Выбери цвет в палитре, затем кликни по области — если цвет правильный, она закрасится.</div>
                 <div class="task-box">
                     <h3>Задание:</h3>
-                    <p style="margin-bottom:6px; font-size:0.85rem; font-weight:bold; color:var(--neon-cyan);">
-                        Закрасьте БЕЛЫЕ клетки!
+                    <p style="margin-bottom:8px; font-size:0.85rem;">
+                        Раскрась картинку «${pic.name}» правильно. Выбери цвет и кликни по области.
                     </p>
-                    
-                    <div style="text-align:center; margin-bottom:8px;">
-                        ${hintHtml}
+                    <svg class="paint-canvas" viewBox="0 0 300 300" width="260" height="260">${svgContent}</svg>
+                    <div class="paint-palette">${paletteHtml}</div>
+                    <div style="text-align:center; font-size:0.8rem; color:var(--muted); margin-bottom:6px;">
+                        Раскрашено: <span id="paintCounter">0 из ${pic.regions.length}</span>
                     </div>
-                    
-                    <div class="paint-grid-container">
-                        <div class="paint-grid" style="grid-template-columns: repeat(${gridSize}, 25px);" id="paintGrid">
-                            ${gridHtml}
-                        </div>
-                    </div>
-
-                    <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted); margin-bottom:6px; padding:0 10px;">
-                        <span>Нужно: ${totalToPaint}</span>
-                        <span id="paintCounter">Закрашено: 0</span>
-                    </div>
-
-                    <div style="display:flex; gap:8px;">
-                        <button class="main-btn" style="background:transparent; border:2px solid var(--neon-cyan); color:var(--neon-cyan); box-shadow:none;" onclick="clearPaint()">Очистить</button>
-                        <button class="main-btn" onclick="checkPaint(${lvl})">Проверить</button>
-                    </div>
+                    <button class="main-btn" onclick="checkPaintLevel()">Проверить</button>
                     <div class="check-result" id="paintResult"></div>
                 </div>
             `;
         }
 
         function initPaint(lvl) {
-            const cells = document.querySelectorAll('.paint-cell');
-            const counter = document.getElementById('paintCounter');
-            
-            cells.forEach(cell => {
-                cell.addEventListener('click', () => {
-                    let activeCount = 0;
-                    cells.forEach(c => { if(c.classList.contains('active')) activeCount++; });
-                    counter.innerText = `Закрашено: ${activeCount}`;
-                });
+            document.querySelectorAll('.paint-region').forEach(r => {
+                r.addEventListener('click', () => paintClickRegion(r));
             });
         }
-
-        function clearPaint() {
-            const cells = document.querySelectorAll('.paint-cell');
-            cells.forEach(cell => {
-                cell.classList.remove('active');
+        function paintPickColor(color) {
+            if (!window.paintState) return;
+            window.paintState.pickedColor = color;
+            document.querySelectorAll('.paint-color-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.color === color);
             });
-            document.getElementById("paintResult").textContent = "";
-            document.getElementById("paintCounter").innerText = "Закрашено: 0";
         }
-
-        function checkPaint(lvl) {
-            const cells = document.querySelectorAll('.paint-cell');
-            const correctPattern = window.currentPaintPattern;
-            
-            let isCorrect = true;
-            cells.forEach((cell, index) => {
-                const isActive = cell.classList.contains('active');
-                if ((correctPattern[index] === 1 && !isActive) || (correctPattern[index] === 0 && isActive)) {
-                    isCorrect = false;
-                }
-            });
-
-            const res = document.getElementById("paintResult");
-            if (isCorrect) {
-                completeLevel('paint', res);
+        function paintClickRegion(el) {
+            const s = window.paintState;
+            const res = document.getElementById('paintResult');
+            if (el.classList.contains('solved')) return;
+            if (!s.pickedColor) { res.textContent = '⚠ Сначала выбери цвет'; res.className = 'check-result check-error'; return; }
+            if (el.dataset.answer === s.pickedColor) {
+                el.setAttribute('fill', s.pickedColor);
+                el.classList.add('solved');
+                s.solved++;
+                document.getElementById('paintCounter').textContent = `${s.solved} из ${s.total}`;
+                res.textContent = '✅ Верно!';
+                res.className = 'check-result check-success';
             } else {
-                res.textContent = "❌ Ошибка. Рисунок не совпадает с образцом.";
-                res.className = "check-result check-error";
+                el.classList.add('shake');
+                setTimeout(() => el.classList.remove('shake'), 400);
+                res.textContent = '❌ Не тот цвет для этой области';
+                res.className = 'check-result check-error';
             }
         }
-
+        function checkPaintLevel() {
+            const s = window.paintState;
+            const res = document.getElementById('paintResult');
+            if (s.solved === s.total) completeLevel('paint', res);
+            else { res.textContent = `❌ Ещё не всё раскрашено. Осталось: ${s.total - s.solved}.`; res.className = 'check-result check-error'; }
+        }
     </script>
 </body>
 </html>
